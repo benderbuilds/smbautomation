@@ -135,6 +135,14 @@ const FAQS: Faq[] = [
   },
 ];
 
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'SMB Automation',
+  url: 'https://smbautomation.io',
+  description: 'AI phone answering and website chat that turns calls and website visitors into booked jobs for small service businesses.',
+};
+
 const offerSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -151,6 +159,7 @@ const offerSchema = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={orgSchema} />
       <JsonLd data={offerSchema} />
       <JsonLd data={faqSchema(FAQS)} />
 
