@@ -8,6 +8,7 @@ import {
   Examples,
   FaqSection,
   FloatCard,
+  Guide,
   Hero,
   HowItWorks,
   JsonLd,
@@ -16,6 +17,7 @@ import {
   Team,
   WorksWith,
   faqSchema,
+  TRIAL_FAQ,
   type Agent,
   type Card,
   type CompareRow,
@@ -28,14 +30,14 @@ import ind from '@/components/industry/Industry.module.css';
 const URL = 'https://smbautomation.io/industries/property-management';
 
 export const metadata: Metadata = {
-  title: { absolute: 'AI Receptionist for Property Management | SMB Automation' },
+  title: { absolute: 'Property Management Answering Service & AI Receptionist | SMB Automation' },
   description:
-    'The Front Desk Assistant answers maintenance calls, leasing inquiries, and resident questions 24/7, routes emergencies to your on-call team, and books showings. 30-day free trial.',
+    'A 24/7 property management answering service and AI receptionist. Sorts emergencies from routine requests, routes them to on-call, and books showings. Flat monthly price.',
   alternates: { canonical: URL },
   openGraph: {
-    title: 'Tenant calls at 11 PM. We handle it. | SMB Automation',
+    title: 'The property management answering service that knows what can’t wait',
     description:
-      'The Front Desk Assistant for property managers: a Voice Agent and Chat Agent for maintenance intake, leasing calls, and resident questions, routed under your rules.',
+      'The Front Desk Assistant answers resident, prospect, and vendor calls 24/7, sends real emergencies to your on-call team under your rules, and books showings. One flat monthly price.',
     url: URL,
     siteName: 'SMB Automation',
     type: 'website',
@@ -225,14 +227,27 @@ const AGENTS: Agent[] = [
 ];
 
 const COMPARE: CompareRow[] = [
-  { row: 'Answers maintenance calls after hours', voicemail: false, hire: false, us: true },
-  { row: 'Sends emergencies to your on-call contact', voicemail: false, hire: 'Office hours only', us: true },
-  { row: 'Books showings on your calendar', voicemail: false, hire: true, us: true },
-  { row: 'Answers leasing questions on your website', voicemail: false, hire: 'Sometimes', us: 'Chat Agent' },
-  { row: 'Monthly cost', voicemail: 'Free', hire: 'Salary, taxes, and benefits', us: 'From $397' },
+  { row: 'Answers maintenance calls 24/7', voicemail: false, hire: true, us: true },
+  { row: 'Sorts emergencies from routine requests by your rules', voicemail: false, hire: 'Depends on the script', us: true },
+  { row: 'Books showings on your leasing calendar', voicemail: false, hire: 'Varies by service', us: true },
+  { row: 'Answers leasing questions on your website', voicemail: false, hire: 'Varies by service', us: 'Chat Agent' },
+  { row: 'Cost in a busy month', voicemail: 'Free', hire: 'Often rises with every minute', us: 'Same flat price' },
+  { row: 'Monthly cost', voicemail: 'Free', hire: 'Per minute or per call', us: 'From $397' },
 ];
 
 const FAQS: Faq[] = [
+  {
+    q: 'Is an answering service worth it for property managers?',
+    a: 'If your after-hours calls go to voicemail or a manager’s cell phone, usually yes. A leak that waits until morning turns into drywall and flooring repairs, and a prospect who reaches voicemail often tours somewhere else. The question is which kind of service: one that takes messages, or one that sorts the calls and acts on them.',
+  },
+  {
+    q: 'How is this different from a traditional property management answering service?',
+    a: 'Many answering services take a message or follow a script, and bill per minute or per call. The Front Desk Assistant collects the unit, issue, and callback number, sends real emergencies to your on-call contact under the rules you set, holds routine requests for the morning, and books showings on your calendar. It costs the same flat monthly price in a quiet month or a freeze.',
+  },
+  {
+    q: 'What happens to maintenance calls after hours?',
+    a: 'The Voice Agent answers in your company name and collects the unit, the issue, and a callback number. Emergencies go to your on-call contact by call and text. Routine requests are logged, and your office gets a text summary to schedule them during business hours.',
+  },
   {
     q: 'Does this replace our on-call maintenance team?',
     a: 'No. The Front Desk Assistant answers the call, collects the details, and routes real emergencies to your on-call contact. Your team still does the repair. They just stop fielding every call to find the urgent ones.',
@@ -253,10 +268,7 @@ const FAQS: Faq[] = [
     q: 'Can residents keep calling our current office number?',
     a: 'Yes. The Voice Agent works with your existing business number, so nothing changes for residents or prospects.',
   },
-  {
-    q: 'How does the free trial work?',
-    a: `${TRIAL_START_COPY} No credit card required to start. Monthly billing begins after the 30 days unless you cancel.`,
-  },
+  TRIAL_FAQ,
 ];
 
 export default function PropertyManagementPage() {
@@ -265,10 +277,10 @@ export default function PropertyManagementPage() {
       <JsonLd data={faqSchema(FAQS)} />
 
       <Hero
-        title={<>Tenant calls at 11&nbsp;PM.</>}
-        accent="We handle it."
-        lede="The Front Desk Assistant answers maintenance calls, leasing questions, and resident requests 24/7. Emergencies reach your on-call team. Showings land on your calendar."
-        points={['No setup fee', 'Keep your office number', 'Month to month']}
+        title="Property management answering service"
+        accent="that knows what can’t wait."
+        lede="The Front Desk Assistant answers resident, prospect, and vendor calls 24/7 in your company name. Real emergencies go straight to your on-call team, routine requests wait for the morning, and showings land on your leasing calendar."
+        points={['One flat monthly price', 'Keep your office number', 'No setup fee']}
         location="pm_hero"
         visual={
           <>
@@ -315,6 +327,60 @@ export default function PropertyManagementPage() {
         hireLabel="Office staff"
       />
 
+      <Guide kicker="Buyer’s guide" title="Choosing a property management answering service">
+        <p>
+          A property management answering service covers your office line when your team can’t: nights,
+          weekends, holidays, and the hour after a storm when every resident calls at once. What separates
+          one service from another is what happens after the call is answered.
+        </p>
+
+        <h3>Taking messages vs. sorting the calls</h3>
+        <p>
+          Many answering services take a message or follow a fixed script, then pass everything along.
+          That still leaves your on-call tech sorting through the night’s calls to find the urgent one, or
+          getting woken up for a running toilet. The Front Desk Assistant works from routing rules you
+          approve before launch: which issues reach the on-call contact right away, which wait for the
+          morning, and who handles owner and vendor calls.
+        </p>
+
+        <h3>How answering services are usually priced</h3>
+        <p>
+          Many services bill per minute or per call. For property managers, that means the bill goes up
+          exactly when things go wrong: a freeze, a heat wave, or a building-wide outage. The Front Desk
+          Assistant is one flat monthly price, so a busy month costs the same as a quiet one.
+        </p>
+
+        <h3>When a staffed service is the better fit</h3>
+        <p>
+          If your owners or residents expect a live person on every call, a staffed answering service is
+          the right choice. If what you need is every call answered, emergencies routed, and showings
+          booked for a predictable price, an AI receptionist covers more for less.
+        </p>
+
+        <h3>Questions to ask any service</h3>
+        <ol>
+          <li>
+            <strong>How does it decide what’s an emergency?</strong> You should set the rules, not a
+            generic script.
+          </li>
+          <li>
+            <strong>What does a busy month cost?</strong> Ask about storm season, not just a typical week.
+          </li>
+          <li>
+            <strong>Can each property have its own details and on-call contact?</strong> Portfolios rarely
+            share one set of rules.
+          </li>
+          <li>
+            <strong>Do residents keep calling your current number?</strong> Changing numbers creates more
+            calls, not fewer.
+          </li>
+          <li>
+            <strong>What does your team actually receive?</strong> Look for the unit, the issue, and a
+            callback number, not just a name.
+          </li>
+        </ol>
+      </Guide>
+
       <HowItWorks
         title="From the midnight leak to the signed lease."
         text="Every plan answers, routes, and books. Front Desk adds the reminders and review requests that keep units full."
@@ -333,9 +399,9 @@ export default function PropertyManagementPage() {
       <Pricing locationPrefix="pm_" />
 
       <Compare
-        title="More coverage than office hours. Fewer calls for your on-call tech."
+        title="An answering service that sorts the calls, not just takes them."
         rows={COMPARE}
-        hireLabel="Office staff"
+        hireLabel="Answering service"
       />
 
       <Team location="pm_team" />
