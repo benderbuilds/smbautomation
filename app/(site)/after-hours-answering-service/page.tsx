@@ -298,8 +298,8 @@ export default function AfterHoursAnsweringServicePage() {
             like active leaks, no heat in winter, or a patient in pain.
           </li>
           <li>
-            <strong>Book the next opening:</strong> estimates, routine service, and new
-            customers.
+            <strong>Book the next opening:</strong> estimates, routine service, new customers, and
+            reschedules.
           </li>
           <li>
             <strong>Leave for the office:</strong> billing questions, vendor calls, and anything you’d

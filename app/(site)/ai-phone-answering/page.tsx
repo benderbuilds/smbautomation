@@ -306,7 +306,7 @@ export default function AiPhoneAnsweringPage() {
         <h3>What it can and can’t do</h3>
         <p>AI phone answering is good at the calls that follow a pattern:</p>
         <ul>
-          <li>Booking new appointments on your calendar</li>
+          <li>Booking new appointments and rescheduling existing ones</li>
           <li>Answering the same questions you hear every day</li>
           <li>Collecting new customer details accurately, every time</li>
           <li>Sorting urgent calls from routine ones under your rules</li>

@@ -208,8 +208,8 @@ export default function AiReceptionistPage() {
         </p>
         <ul>
           <li>
-            <strong>Booking:</strong> it offers open times and puts the appointment on your Google
-            or Outlook calendar.
+            <strong>Booking and rescheduling:</strong> it offers open times, puts the appointment on
+            your Google or Outlook calendar, and moves existing appointments when plans change.
           </li>
           <li>
             <strong>Common questions:</strong> hours, location, prices, service area, and policies,

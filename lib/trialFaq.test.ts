@@ -15,6 +15,12 @@ describe('trial disclosure', () => {
     expect(faq).not.toMatch(/during onboarding/);
   });
 
+  it('the terms page matches', () => {
+    const terms = fs.readFileSync(path.resolve(__dirname, '../app/(site)/terms/page.tsx'), 'utf8');
+    expect(terms).toContain('No credit card is required to start');
+    expect(terms).not.toMatch(/payment card during onboarding/);
+  });
+
   it('blog CTA fine print matches', () => {
     expect(blogCta).toContain('No credit card required');
     expect(blogCta).not.toMatch(/during onboarding/);

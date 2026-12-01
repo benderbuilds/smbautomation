@@ -20,7 +20,7 @@ export default function TermsPage() {
 
       <section className={s.section}>
         <div className={s.inner}>
-          <p className={s.legalMeta}>Last updated November 24, 2026</p>
+          <p className={s.legalMeta}>Last updated November 30, 2026</p>
 
           <p className={s.body}>
             These terms govern your use of smbautomation.io and your purchase of services from SMBAUTOMATION LLC, which operates SMB Automation. By using the site or purchasing a service, you agree to them. Questions can be sent to <a href="mailto:hello@smbautomation.io">hello@smbautomation.io</a> or (319) 255-2700.
@@ -48,7 +48,7 @@ export default function TermsPage() {
 
           <h2 className={s.h3} id="free-trial">Front Desk Assistant free trial and billing</h2>
           <ul className={s.list}>
-            <li className={s.listItem}><span className="proof-dot" aria-hidden="true" /><span><strong>When it starts.</strong> Your 30-day free trial starts when you book your onboarding call at <Link href="/start-trial">smbautomation.io/start-trial</Link>. You add a payment card during onboarding.</span></li>
+            <li className={s.listItem}><span className="proof-dot" aria-hidden="true" /><span><strong>When it starts.</strong> Your 30-day free trial starts when you book your onboarding call at <Link href="/start-trial">smbautomation.io/start-trial</Link>. No credit card is required to start. We collect a payment method before billing begins at the 30-day mark.</span></li>
             <li className={s.listItem}><span className="proof-dot" aria-hidden="true" /><span><strong>After day 30.</strong> Unless you cancel, your plan is billed monthly at its listed price: Answer (voice or chat) $397 per month, or Front Desk (voice and chat) $797 per month. Current prices are listed in the <Link href="/#pricing">pricing section of our homepage</Link>. Multi-location and custom plans are priced in a written agreement.</span></li>
             <li className={s.listItem}><span className="proof-dot" aria-hidden="true" /><span><strong>How to cancel.</strong> Call <a href="tel:+13192552700">(319) 255-2700</a> or email <a href="mailto:hello@smbautomation.io">hello@smbautomation.io</a>. If you cancel before your trial ends, you will not be charged. After that, you can cancel anytime.</span></li>
           </ul>

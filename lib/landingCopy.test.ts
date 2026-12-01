@@ -23,7 +23,6 @@ const BANNED = [
   /every call and website chat/i, // the Answer plan is voice OR chat
   /adds the Chat Agent alongside/i,
   // PR #14 owner review: unverified phone capabilities and an incomplete trial disclosure
-  /resched/i,
   /confirming appointments/i,
   /No credit card required to start/i,
   /Every plan answers, (routes|books, routes)/i, // routing and summaries are voice-only
@@ -39,6 +38,11 @@ describe('keyword landing page copy', () => {
 
     it(`${href} uses the shared trial disclosure`, () => {
       expect(src).toMatch(/TRIAL_FAQ\b/);
+    });
+
+    it(`${href} keeps rescheduling (owner confirmed the Voice Agent moves existing bookings)`, () => {
+      // Only pages that cover booking in depth need to say it.
+      if (href !== '/ai-answering-service') expect(src).toMatch(/resched/i);
     });
 
     it(`${href} labels voice-only steps`, () => {
