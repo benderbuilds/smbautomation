@@ -1,8 +1,23 @@
 'use client';
 
-import Link from 'next/link';
+import BookingLink from '@/components/BookingLink';
+import Icon from '@/components/Icon';
 import { track } from '@/lib/analytics';
+import { blogCtaEvent } from '@/lib/blogCta';
+import type { BookingFlow } from '@/lib/booking';
+import site from '@/components/Site.module.css';
 import s from './BlogCta.module.css';
+
+const COPY = {
+  workflow: {
+    title: 'Want this running without anyone remembering to do it?',
+    body: 'The Front Desk Assistant answers your calls and website chats 24/7, books the job on your calendar, and handles the follow-up: reminders, missed-call text-back, and review requests.',
+  },
+  broad: {
+    title: 'Answer every call. Book more of the work you already earn.',
+    body: 'The Front Desk Assistant is a Voice Agent and Chat Agent that answer your phone and website 24/7, book appointments on your calendar, and send urgent calls to you.',
+  },
+} as const;
 
 export default function BlogCta({
   variant,
@@ -11,35 +26,31 @@ export default function BlogCta({
   variant: 'workflow' | 'broad';
   slug: string;
 }) {
-  const onClick = () => track('blog_cta_click', { article_slug: slug, variant });
-
-  if (variant === 'workflow') {
-    return (
-      <div className={s.box}>
-        <h3 className={s.title}>Want this workflow running on its own?</h3>
-        <p className={s.body}>
-          We build the automated follow-up behind leads, invoices, accounts receivable, and review
-          requests, so the work happens without anyone remembering to do it. Tell us what is eating
-          your team&rsquo;s time and we will show you what to fix first.
-        </p>
-        <Link href="/book-demo" className="btn-primary" onClick={onClick}>
-          Book a demo →
-        </Link>
-      </div>
-    );
-  }
+  const onClick = (flow: BookingFlow) => () => {
+    const { event, params } = blogCtaEvent(flow, slug, variant);
+    track(event, params);
+  };
+  const copy = COPY[variant];
 
   return (
-    <div className={s.box}>
-      <h3 className={s.title}>Get more customers. Automate the busywork.</h3>
-      <p className={s.body}>
-        SMB Automation helps small businesses grow with better websites, SEO, paid advertising, and
-        automated follow-up. Tell us about your business and we will tell you where the biggest
-        opportunities are.
+    <aside className={s.box} aria-labelledby="blog-cta-title">
+      <h2 id="blog-cta-title" className={s.title}>
+        {copy.title}
+      </h2>
+      <p className={s.body}>{copy.body}</p>
+      <div className={s.actions}>
+        <BookingLink flow="trial" location="blog_cta" className={site.btnAccent} onClick={onClick('trial')}>
+          Start your free trial
+          <Icon name="arrow" size={18} />
+        </BookingLink>
+        <BookingLink flow="demo" location="blog_cta" className={site.btnGlass} onClick={onClick('demo')}>
+          Book a demo
+        </BookingLink>
+      </div>
+      <p className={s.fine}>
+        30-day free trial. No credit card required.{' '}
+        <a href="/terms#free-trial">Trial terms</a>
       </p>
-      <Link href="/book-demo" className="btn-primary" onClick={onClick}>
-        Book a demo →
-      </Link>
-    </div>
+    </aside>
   );
 }

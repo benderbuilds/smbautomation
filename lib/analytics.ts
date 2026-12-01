@@ -6,7 +6,8 @@
 
    Earlier event names per spec: application_start, application_submit, application_qualified,
    application_unqualified, fit_call_booked, sample_audit_view, workflow_audit_checkout_start,
-   workflow_audit_purchase, contact_submit, blog_cta_click */
+   workflow_audit_purchase, contact_submit, blog_cta_click (blog demo button only; the
+   blog trial button sends blog_trial_click, see lib/blogCta.ts) */
 
 declare global {
   interface Window {

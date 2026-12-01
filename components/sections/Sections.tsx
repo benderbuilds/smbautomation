@@ -1,4 +1,5 @@
-/* Shared page sections for the homepage and every /industries/* page. Each page
+/* Shared page sections for the homepage, every /industries/* page, and the keyword
+   landing pages (lib/solutions.ts). Each page
    passes its own copy; layout, pricing, contact details, and the team block stay
    identical so industry pages match the homepage section for section. */
 
@@ -71,7 +72,22 @@ export type Step = Card & { plan: string };
 export type Agent = { icon: IconName; name: string; lead: string; points: string[] };
 type Cell = boolean | string;
 export type CompareRow = { row: string; voicemail: Cell; hire: Cell; us: Cell };
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; more?: { href: string; label: string } };
+
+/* The one trial disclosure for keyword-page FAQs (and their FAQ schema). Owner's
+   terms (2026-11-30): no credit card to start; a payment method is collected before
+   billing begins at the 30-day mark, then monthly billing unless canceled. */
+export const TRIAL_FAQ: Faq = {
+  q: 'How does the free trial work?',
+  a: `${TRIAL_START_COPY} No credit card required to start. We collect a payment method before your plan’s monthly billing begins at the 30-day mark, and you can cancel before then without being charged.`,
+  more: { href: '/terms#free-trial', label: 'Read the full trial terms' },
+};
+
+/* Qualifies every live-transfer claim: transfers are set up and tested per line.
+   No promise about what happens if the transfer number rings out or goes to
+   voicemail: HighLevel doesn't document the AI getting the caller back. */
+export const TRANSFER_NOTE =
+  'Live transfers go to the number you choose once we’ve tested them on your line during setup.';
 
 export function faqSchema(faqs: Faq[]) {
   return {
@@ -80,7 +96,10 @@ export function faqSchema(faqs: Faq[]) {
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.more ? `${f.a} ${f.more.label}: https://smbautomation.io${f.more.href}` : f.a,
+      },
     })),
   };
 }
@@ -252,6 +271,32 @@ export function Problem({
             <p className={s.body}>{p.body}</p>
           </article>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* Long-form guide text for keyword landing pages: the section that sets each page
+   apart for its search. Children are plain h2/h3/p/ul/ol elements. */
+export function Guide({
+  kicker,
+  title,
+  children,
+}: {
+  kicker: string;
+  title: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className={`${s.section} ${s.tinted}`} aria-labelledby="guide-title">
+      <div className={s.guide}>
+        <div className={s.head}>
+          <p className={s.kicker}>{kicker}</p>
+          <h2 id="guide-title" className={s.h2}>
+            {title}
+          </h2>
+        </div>
+        <div className={s.prose}>{children}</div>
       </div>
     </section>
   );
@@ -574,7 +619,15 @@ export function FaqSection({
                   <Icon name="plus" size={18} />
                 </span>
               </summary>
-              <p>{f.a}</p>
+              <p>
+                {f.a}
+                {f.more && (
+                  <>
+                    {' '}
+                    <a href={f.more.href}>{f.more.label}</a>.
+                  </>
+                )}
+              </p>
             </details>
           ))}
         </div>
