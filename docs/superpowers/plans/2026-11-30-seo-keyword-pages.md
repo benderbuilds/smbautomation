@@ -1,10 +1,12 @@
-# SEO Keyword Pages, Blog Restyle and Em Dash Cleanup Implementation Plan
+# SEO Keyword Pages and Blog Restyle Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add four keyword landing pages, restyle the blog to the light glass system, and remove every em dash from the 85 blog posts.
+**Goal:** Add four keyword landing pages, restyle the blog to the light glass system.
 
-**Architecture:** The new pages are `app/(site)/<slug>/page.tsx` routes built from the shared sections in `components/sections/Sections.tsx`, plus one new shared `Guide` section for long-form text. A `SOLUTIONS` list in `lib/solutions.ts` feeds the footer and sitemap, the way `INDUSTRIES` does. The blog keeps its data layer (`lib/posts.ts`, MDX) and gets new markup and styles. The copy rule moves into `lib/copyRules.js` so it can be unit-tested and applied to `content/blog/`.
+**Scope change (2026-11-30):** the user cancelled the em dash cleanup in blog posts. Task 7 is removed; `check:copy` keeps scanning only `app/` and `components/`.
+
+**Architecture:** The new pages are `app/(site)/<slug>/page.tsx` routes built from the shared sections in `components/sections/Sections.tsx`, plus one new shared `Guide` section for long-form text. A `SOLUTIONS` list in `lib/solutions.ts` feeds the footer and sitemap, the way `INDUSTRIES` does. The blog keeps its data layer (`lib/posts.ts`, MDX) and gets new markup and styles.
 
 **Tech Stack:** Next.js 14 App Router, CSS Modules with the `.site` glass tokens in `app/globals.css`, next-mdx-remote, Vitest (`lib/**/*.test.ts`).
 
@@ -12,7 +14,7 @@
 
 ## Global Constraints
 
-- No em dashes anywhere in `app/`, `components/` or `content/blog/` (`npm run check:copy`).
+- No em dashes in `app/` or `components/` (`npm run check:copy`). Existing blog posts are left as they are.
 - Naming: the product is the **Front Desk Assistant**, made up of the **Chat Agent** and **Voice Agent**. The $797 plan is still called "Front Desk".
 - (319) 255-2700 is labelled as the Voice Agent demo line. The public email is `HELLO_EMAIL` (hello@smbautomation.io).
 - Trial copy: "No credit card required." Use `TRIAL_START_COPY` from `lib/booking.ts` for trial timing.
@@ -24,7 +26,7 @@
 ## Review Focus
 
 1. **Phone width (390px):** the new pages and blog posts must not scroll sideways. Markdown tables in posts (3 posts) scroll inside their own container. Test: Task 6 step 6 and Task 8 step 3.
-2. **Every post still renders after the cleanup:** frontmatter (27 posts have em dashes in title, seoTitle or excerpt), markdown tables and blockquotes must stay valid MDX. Test: Task 7 step 5 (build renders all 85 posts), plus `lib/posts` parse check.
+2. **Every post still renders after the restyle:** markdown tables (3 posts) and blockquotes (4 posts) must look right in the new styles. Test: the production build in Task 8 renders all 85 posts, plus a browser check of a table post and a blockquote post.
 3. **Duplicate metadata:** each new page needs its own title, description and canonical URL, or Google treats them as duplicates. Test: `lib/solutions.test.ts` in Task 1.
 4. **Broken links:** every `SOLUTIONS` href needs a route and a sitemap entry. Test: `lib/solutions.test.ts` in Task 1.
 5. **Blog CTA tracking:** the restyled `BlogCta` still fires `blog_cta_click` with `article_slug` and `variant`. Check: Task 6 step 6.
@@ -113,32 +115,6 @@ Angle: how it works on your existing number, the call flow step by step, setup w
   - A post with a table (find one with `grep -l "^|" content/blog/*.mdx`) at 390px: the page doesn't scroll sideways and the table scrolls inside its own box.
   - Clicking the in-post CTA logs `blog_cta_click`, checked via the `track` call or the network panel.
 - [ ] **Step 7: Commit** `Restyle the blog to the light glass system`.
-
-### Task 7: Em dash cleanup and copy check for posts
-
-**Files:**
-- Create: `lib/copyRules.js` (CommonJS), `lib/copyRules.test.ts`
-- Modify: `scripts/check-copy.js`, all `content/blog/*.mdx` that contain an em dash, `README.md` (the check now covers posts)
-
-**Interfaces:**
-- Produces: `findDashLines(text: string): number[]`, which returns the 1-based line numbers that contain `—` (U+2014). `check-copy.js` requires it and scans `app/` and `components/` (`.ts`/`.tsx`) plus `content/blog/` (`.mdx`).
-
-- [ ] **Step 1: Write the failing test** in `lib/copyRules.test.ts`:
-  - `findDashLines('a\nb — c\nd')` equals `[2]`.
-  - `findDashLines('no dashes here - ok')` equals `[]`.
-  - `findDashLines('x—y\n—')` equals `[1, 2]`.
-- [ ] **Step 2: Run** `npx vitest run lib/copyRules.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement** `findDashLines` and switch `check-copy.js` to use it with the added `content/blog` root.
-- [ ] **Step 4: Rewrite the posts.**
-  - Go file by file. Rewrite each em dash to fit its sentence: a comma for an aside, a colon before an explanation or list, a period for a new thought, parentheses for a true parenthetical.
-  - Change no other wording.
-  - Never use a blind find-and-replace.
-  - The spec also covers `--` used as a dash, but `grep -l -- ' -- ' content/blog/*.mdx` found none on 2026-11-30, so nothing needs rewriting there.
-  - In frontmatter, keep the quoting valid.
-  - Work in batches of about 10 files. After each batch, run `node scripts/check-copy.js` and check that the batch's files no longer appear.
-- [ ] **Step 5: Run** `npm run check:copy && npx vitest run && npm run build`. Expected: check-copy passes and the build generates all 85 `/blog/[slug]` pages. A production build can't run alongside the dev server, so build in a copy of the repo with `node_modules` symlinked, as done for PR #13.
-- [ ] **Step 6: Spot-check** 5 rewritten posts in the browser, including one with a table and one with a blockquote, and confirm they read naturally.
-- [ ] **Step 7: Commit** in two commits: `Check blog posts for em dashes` (rule, test, script, README) and `Remove em dashes from blog posts` (content).
 
 ### Task 8: Final verification and PR
 

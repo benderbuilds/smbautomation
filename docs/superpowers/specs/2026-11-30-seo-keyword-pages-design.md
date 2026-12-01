@@ -61,7 +61,10 @@ The blog (`/blog` and `/blog/[slug]`) still uses the old square Barlow look. Res
 - **Files:** `app/(site)/blog/page.tsx`, `app/(site)/blog/[slug]/page.tsx`, their stylesheets, and `components/BlogCta.*`. Check the post Open Graph image and update it if it uses the old look.
 - **Unchanged:** post URLs and the analytics events (`blog_cta_click`).
 
-## Em dash cleanup in posts (added 2026-11-30)
+## Em dash cleanup in posts (cancelled 2026-11-30)
+
+Cancelled by the user. Posts keep their existing em dashes, and `check:copy` keeps scanning only `app/` and `components/`. The original note follows for the record.
+
 
 The 85 posts in `content/blog/` contain about 2,770 em dashes, and `check:copy` never scanned them. Rewrite each one to fit its sentence: a comma, period, colon or parentheses. Never use a blind find-and-replace, because many become bad grammar. Also cover `--` used as a dash. Leave the wording otherwise unchanged. Extend `scripts/check-copy.js` to scan `content/blog/*.mdx`, so em dashes can't come back.
 
