@@ -38,6 +38,11 @@ export const metadata: Metadata = {
     siteName: 'SMB Automation',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: PAGE.title,
+    description: PAGE.description,
+  },
 };
 
 /* ---------- Content ---------- */
@@ -72,7 +77,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Greet',
-    body: 'Answers every call and website chat in your business name, 24/7, with no hold music.',
+    body: 'Answers your calls or website chats in your business name, 24/7.',
   },
   {
     icon: 'calendar',
@@ -165,7 +170,7 @@ export default function AiReceptionistPage() {
       <Hero
         title="AI receptionist for small business"
         accent="that answers every call."
-        lede="The Front Desk Assistant answers your calls and website chats 24/7, books appointments on your calendar, and hands off to your team when a person is needed. For less than the cost of a part-time hire."
+        lede="The Front Desk Assistant answers your calls and website chats 24/7, books appointments on your calendar, and hands off to your team when a person is needed."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="ar_hero"
         visual={
@@ -256,7 +261,7 @@ export default function AiReceptionistPage() {
           <li>You answer the same five questions on the phone every day.</li>
         </ul>
         <p>
-          If two or more of those sound familiar, an AI receptionist will likely pay for itself in
+          If two or more of those sound familiar, an AI receptionist can pay for itself in
           bookings you’re missing today.
         </p>
 

@@ -40,6 +40,11 @@ export const metadata: Metadata = {
     siteName: 'SMB Automation',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: PAGE.title,
+    description: PAGE.description,
+  },
 };
 
 /* ---------- Content ---------- */
@@ -74,7 +79,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer after hours',
-    body: 'Picks up every call and website chat in your business name on nights, weekends, and holidays.',
+    body: 'Picks up your calls or website chats in your business name on nights, weekends, and holidays.',
   },
   {
     icon: 'bell',
@@ -282,8 +287,7 @@ export default function AfterHoursAnsweringServicePage() {
         </p>
         <p>
           An AI answering service like the Front Desk Assistant answers from the policies you give it.
-          It doesn’t put callers on hold, it books appointments on your calendar instead of only taking
-          a message, and it costs the same every month no matter how busy the night gets. It also
+          It books appointments on your calendar instead of only taking a message, and it costs the same every month no matter how busy the night gets. It also
           covers your website: the Chat Agent answers visitors who would rather type than call.
         </p>
 

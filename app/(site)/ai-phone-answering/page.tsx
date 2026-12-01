@@ -40,6 +40,11 @@ export const metadata: Metadata = {
     siteName: 'SMB Automation',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: PAGE.title,
+    description: PAGE.description,
+  },
 };
 
 /* ---------- Content ---------- */
@@ -270,8 +275,8 @@ export default function AiPhoneAnsweringPage() {
         <h3>What happens on a call, step by step</h3>
         <ol>
           <li>
-            <strong>Greeting:</strong> the Voice Agent answers in your business name, with no phone
-            tree and no hold music.
+            <strong>Greeting:</strong> the Voice Agent answers in your business name, with no
+            phone tree to press through.
           </li>
           <li>
             <strong>Understanding:</strong> the caller explains what they need in their own words, and
@@ -322,7 +327,7 @@ export default function AiPhoneAnsweringPage() {
           to handle it, and many callers simply hang up and try the next business.
         </p>
         <p>
-          AI phone answering handles the call on the first ring. The caller talks normally, gets an
+          AI phone answering handles the call instead of holding it. The caller talks normally, gets an
           answer or a booked time, and hangs up with the problem solved. You get the same result you
           would from a great front desk person, without paying for one to sit by the phone all day.
         </p>
@@ -330,7 +335,7 @@ export default function AiPhoneAnsweringPage() {
         <h3>During business hours, too</h3>
         <p>
           Plenty of missed calls happen while the office is open: during lunch, while you’re with a
-          customer, or when two calls come in at once. You can set the Voice Agent to answer only the
+          customer, or while you’re already on another call. Many phone systems can forward only the
           calls your team doesn’t pick up within a few rings. Your staff keep taking the calls they
           can, and the rest still get answered.
         </p>
@@ -345,7 +350,7 @@ export default function AiPhoneAnsweringPage() {
       </Guide>
 
       <HowItWorks
-        title="From the first ring to a booked appointment."
+        title="From hello to a booked appointment."
         text="Every plan answers, books, routes, and summarizes. Front Desk adds reminders, missed-call text-back, and review requests."
         steps={STEPS}
       />

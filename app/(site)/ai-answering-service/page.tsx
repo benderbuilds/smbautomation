@@ -38,6 +38,11 @@ export const metadata: Metadata = {
     siteName: 'SMB Automation',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: PAGE.title,
+    description: PAGE.description,
+  },
 };
 
 /* ---------- Content ---------- */
@@ -72,7 +77,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer',
-    body: 'Picks up every call and website chat in your business name, 24/7, for one flat monthly price.',
+    body: 'Picks up your calls or website chats in your business name, 24/7, for one flat monthly price.',
   },
   {
     icon: 'calendar',
@@ -132,7 +137,7 @@ const COMPARE: CompareRow[] = [
 const FAQS: Faq[] = [
   {
     q: 'How much does an AI answering service cost?',
-    a: 'The Front Desk Assistant starts at $397 a month for the Answer plan and $797 a month for Front Desk, which adds the Chat Agent alongside the Voice Agent, plus reminders, missed-call text-back, and review requests. Both are flat monthly prices with no setup fee.',
+    a: 'The Front Desk Assistant starts at $397 a month for the Answer plan (the Voice Agent or the Chat Agent) and $797 a month for Front Desk, which includes both agents, plus reminders, missed-call text-back, and review requests. Both are flat monthly prices with no setup fee.',
   },
   {
     q: 'Is there a per-minute or per-call charge?',
@@ -148,7 +153,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Is there a contract?',
-    a: 'No long-term contract. Plans are billed month to month after the free trial, and you can cancel any time.',
+    a: 'No long-term contract. Plans are billed month to month after the free trial.',
   },
   {
     q: 'How does the free trial work?',
@@ -197,7 +202,7 @@ export default function AiAnsweringServicePage() {
 
         <h3>How answering services are usually priced</h3>
         <p>
-          Many answering services bill per minute or per call, often with a monthly minimum. That model
+          Many answering services bill per minute or per call. That model
           made sense when every call needed a live operator. For a small business, it creates two
           problems. First, the bill is hard to predict: a busy month, a storm, or a marketing push can
           raise it quickly. Second, it can make you hesitate to send more calls to the service, which
@@ -275,7 +280,7 @@ export default function AiAnsweringServicePage() {
         <p>
           Start with what one new customer is worth to you. Then think about how many calls go to
           voicemail in a typical week, especially after hours and while you’re with customers. If the
-          service books even a few of those calls a month, it usually covers its own cost. The free
+          service books even a few of those calls a month, it can cover its own cost. The free
           trial lets you check that against your real calls before you pay anything.
         </p>
         <p>
