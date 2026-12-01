@@ -41,7 +41,7 @@ export function solutionOgImage(page: Solution) {
             {headline}
           </div>
           <div style={{ display: 'flex', fontSize: 30, color: '#7B8CF5', marginTop: 28 }}>
-            30-day free trial. No credit card required.
+            30-day free trial. Month to month.
           </div>
         </div>
 

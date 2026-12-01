@@ -15,6 +15,7 @@ import {
   Team,
   WorksWith,
   faqSchema,
+  TRIAL_FAQ,
   type Agent,
   type Card,
   type CompareRow,
@@ -155,10 +156,7 @@ const FAQS: Faq[] = [
     q: 'Is there a contract?',
     a: 'No long-term contract. Plans are billed month to month after the free trial.',
   },
-  {
-    q: 'How does the free trial work?',
-    a: `${TRIAL_START_COPY} No credit card required to start. Monthly billing begins after the 30 days unless you cancel.`,
-  },
+  TRIAL_FAQ,
 ];
 
 export default function AiAnsweringServicePage() {
@@ -169,7 +167,7 @@ export default function AiAnsweringServicePage() {
       <Hero
         title="An AI answering service"
         accent="with one flat monthly price."
-        lede="The Front Desk Assistant answers your calls and website chats 24/7, quotes your prices, and books the job on your calendar. No per-minute billing, no setup fee, and no long-term contract."
+        lede="The Front Desk Assistant answers your calls and website chats 24/7 (both on the Front Desk plan, either one on Answer), quotes your prices, and books the job on your calendar. No per-minute billing, no setup fee, and no long-term contract."
         points={['From $397 a month', 'No setup fee', 'Month to month']}
         location="as_hero"
         visual={
@@ -210,8 +208,8 @@ export default function AiAnsweringServicePage() {
         </p>
         <p>
           A flat monthly price works the other way. The Front Desk Assistant costs the same whether it
-          answers a quiet week or your busiest season, so you can forward every call and every website
-          chat without watching a meter.
+          answers a quiet week or your busiest season, so you can send it every call (and, on the Front
+          Desk plan, every website chat) without watching a meter.
         </p>
 
         <h3>What you get for the price</h3>
@@ -222,8 +220,9 @@ export default function AiAnsweringServicePage() {
         </p>
         <ul>
           <li>
-            <strong>Answer plan ($397 a month):</strong> the Voice Agent or Chat Agent, 24/7 answering
-            and booking, urgent-call routing, text summaries after every call, and your existing number.
+            <strong>Answer plan ($397 a month):</strong> the Voice Agent or the Chat Agent, with 24/7
+            answering and booking. With the Voice Agent, you also get urgent-call routing, text
+            summaries after every call, and your existing number.
           </li>
           <li>
             <strong>Front Desk plan ($797 a month):</strong> both agents, plus call transcripts and
@@ -291,7 +290,7 @@ export default function AiAnsweringServicePage() {
 
       <HowItWorks
         title="Everything a good answering service does, for one price."
-        text="Every plan answers and books. Front Desk adds reminders, missed-call text-back, and review requests."
+        text="Every plan answers and books. Front Desk includes both agents, plus reminders, missed-call text-back, and review requests."
         steps={STEPS}
       />
 

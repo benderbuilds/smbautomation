@@ -17,6 +17,7 @@ import {
   Team,
   WorksWith,
   faqSchema,
+  TRIAL_FAQ,
   type Agent,
   type Card,
   type CompareRow,
@@ -83,7 +84,7 @@ const STEPS: Step[] = [
   },
   {
     icon: 'bell',
-    plan: 'All plans',
+    plan: 'Voice Agent',
     title: 'Route what’s urgent',
     body: 'Sends true emergencies to your on-call person under the rules you set, with the caller’s details.',
   },
@@ -95,7 +96,7 @@ const STEPS: Step[] = [
   },
   {
     icon: 'text',
-    plan: 'All plans',
+    plan: 'Voice Agent',
     title: 'Summarize',
     body: 'Texts you a short summary after every call, so you know what came in overnight.',
   },
@@ -152,7 +153,7 @@ const SCENARIOS: Scenario[] = [
       { from: 'customer', text: 'Are you open Friday? My dog needs his vaccines before we board him.' },
       { from: 'agent', text: 'We’re closed today and open Friday from 8 to noon. I can book a vaccine visit Friday at 9:00 a.m. Does that work?' },
       { from: 'customer', text: 'Perfect, thanks.' },
-      { from: 'agent', text: 'You’re set for Friday at 9:00 a.m. You’ll get a reminder text the day before.' },
+      { from: 'agent', text: 'You’re set for Friday at 9:00 a.m. See you then.' },
     ],
     outcome: {
       icon: 'check',
@@ -220,10 +221,7 @@ const FAQS: Faq[] = [
     q: 'Do callers have to call a different number?',
     a: 'No. The Voice Agent works with your existing business number, so customers keep calling the number they already know.',
   },
-  {
-    q: 'How does the free trial work?',
-    a: `${TRIAL_START_COPY} No credit card required to start. Monthly billing begins after the 30 days unless you cancel.`,
-  },
+  TRIAL_FAQ,
 ];
 
 export default function AfterHoursAnsweringServicePage() {
@@ -234,7 +232,7 @@ export default function AfterHoursAnsweringServicePage() {
       <Hero
         title="After-hours answering service"
         accent="that books the job."
-        lede="The Front Desk Assistant answers your calls and website chats on nights, weekends, and holidays. Emergencies reach your on-call person. Everything else lands on your calendar for the morning."
+        lede="The Front Desk Assistant answers your calls and website chats on nights, weekends, and holidays (both on the Front Desk plan, either one on Answer). Urgent calls reach your on-call person. Everything else lands on your calendar for the morning."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="ah_hero"
         visual={
@@ -287,8 +285,9 @@ export default function AfterHoursAnsweringServicePage() {
         </p>
         <p>
           An AI answering service like the Front Desk Assistant answers from the policies you give it.
-          It books appointments on your calendar instead of only taking a message, and it costs the same every month no matter how busy the night gets. It also
-          covers your website: the Chat Agent answers visitors who would rather type than call.
+          It books appointments on your calendar instead of only taking a message, and it costs the same every month no matter how busy the night gets. On the
+          Front Desk plan it also covers your website: the Chat Agent answers visitors who would
+          rather type than call.
         </p>
 
         <h3>Decide what counts as urgent</h3>
@@ -299,8 +298,8 @@ export default function AfterHoursAnsweringServicePage() {
             like active leaks, no heat in winter, or a patient in pain.
           </li>
           <li>
-            <strong>Book the next opening:</strong> estimates, routine service, new customers, and
-            reschedules.
+            <strong>Book the next opening:</strong> estimates, routine service, and new
+            customers.
           </li>
           <li>
             <strong>Leave for the office:</strong> billing questions, vendor calls, and anything you’d
@@ -335,21 +334,20 @@ export default function AfterHoursAnsweringServicePage() {
         <h3>What setup looks like</h3>
         <ol>
           <li>Book an onboarding call and tell us your hours, services, prices, and on-call rules.</li>
-          <li>We build your Voice Agent and Chat Agent and send you sample conversations to approve.</li>
+          <li>We build your agents and send you sample conversations to approve.</li>
           <li>
-            You forward your business line after hours, or all day if you want overflow coverage too.
-            Your number doesn’t change.
+            You forward your business line after hours. Your number doesn’t change.
           </li>
         </ol>
         <p>
-          Most clients go live within 48 hours. After every call, you get a text summary, so the morning
+          Most clients go live within 48 hours. After every call, the Voice Agent texts you a summary, so the morning
           starts with a clear list instead of a stack of voicemails.
         </p>
       </Guide>
 
       <HowItWorks
         title="From the 1 a.m. call to a full calendar."
-        text="Every plan answers, routes emergencies, and books. Front Desk adds reminders, missed-call text-back, and review requests."
+        text="Every plan answers and books. With the Voice Agent, urgent calls are routed to on-call and you get a text summary after every call. Front Desk includes both agents, plus reminders, missed-call text-back, and review requests."
         steps={STEPS}
       />
 

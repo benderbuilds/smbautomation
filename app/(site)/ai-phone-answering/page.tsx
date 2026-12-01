@@ -17,6 +17,8 @@ import {
   Team,
   WorksWith,
   faqSchema,
+  TRIAL_FAQ,
+  TRANSFER_NOTE,
   type Agent,
   type Card,
   type CompareRow,
@@ -77,25 +79,25 @@ const PROBLEMS: Card[] = [
 const STEPS: Step[] = [
   {
     icon: 'phone',
-    plan: 'All plans',
+    plan: 'Voice Agent',
     title: 'Forward your line',
-    body: 'Calls forward from your existing number, after hours or all day. Your number doesn’t change.',
+    body: 'Calls forward from your existing number. Your number doesn’t change.',
   },
   {
     icon: 'chat',
-    plan: 'All plans',
+    plan: 'Voice Agent',
     title: 'Answer and understand',
     body: 'The Voice Agent greets callers in your business name and works out what they need.',
   },
   {
     icon: 'calendar',
-    plan: 'All plans',
+    plan: 'Voice Agent',
     title: 'Book or route',
     body: 'Books appointments on your calendar, or sends urgent calls to you under your rules.',
   },
   {
     icon: 'text',
-    plan: 'All plans',
+    plan: 'Voice Agent',
     title: 'Summarize',
     body: 'Texts you a short summary after every call, with the caller’s details and what happened.',
   },
@@ -112,7 +114,7 @@ const SCENARIOS: Scenario[] = [
       { from: 'customer', text: 'Hi, can I get my carpets cleaned this week? It’s a three-bedroom.' },
       { from: 'agent', text: 'Yes. I have Thursday at 9:00 a.m. or Friday at noon. Which is better?' },
       { from: 'customer', text: 'Friday at noon. It’s 77 Maple Court.' },
-      { from: 'agent', text: 'You’re booked for Friday at noon at 77 Maple Court. You’ll get a reminder text the day before.' },
+      { from: 'agent', text: 'You’re booked for Friday at noon at 77 Maple Court. See you then.' },
     ],
     outcome: {
       icon: 'calendar',
@@ -157,7 +159,7 @@ const SCENARIOS: Scenario[] = [
       tone: 'info',
       label: 'Transferred',
       title: 'Commercial quote · routed to the owner',
-      text: 'Calls that need a person go to the people you choose, under the rules you set.',
+      text: TRANSFER_NOTE,
     },
   },
 ];
@@ -170,7 +172,7 @@ const AGENTS: Agent[] = [
     points: [
       'Answers in your business name, 24/7',
       'Books appointments on your calendar',
-      'Transfers or routes calls that need a person',
+      'Routes calls that need a person to your team',
       'Texts you a summary after every call',
       'Works with your existing business number',
     ],
@@ -201,7 +203,7 @@ const COMPARE: CompareRow[] = [
 const FAQS: Faq[] = [
   {
     q: 'How does AI phone answering work?',
-    a: 'You forward your business line to the Voice Agent, after hours or all day. It answers in your business name, works out what the caller needs, answers questions from the information you give it, books appointments on your calendar, and routes or transfers calls that need a person. You get a text summary after every call.',
+    a: `You forward your business line to the Voice Agent. It answers in your business name, works out what the caller needs, answers questions from the information you give it, books appointments on your calendar, and passes calls that need a person to your team. You get a text summary after every call. ${TRANSFER_NOTE}`,
   },
   {
     q: 'Do I need a new phone number or new phone system?',
@@ -213,16 +215,13 @@ const FAQS: Faq[] = [
   },
   {
     q: 'What can’t it do?',
-    a: 'It doesn’t make judgment calls that belong to you or answer questions you haven’t covered. When a call needs a person, it transfers the call or takes the details for your team.',
+    a: `It doesn’t make judgment calls that belong to you or answer questions you haven’t covered. When a call needs a person, it takes the details for your team. ${TRANSFER_NOTE}`,
   },
   {
     q: 'Can I hear it before I sign up?',
     a: `Yes. Call our Voice Agent demo line at ${PHONE_DISPLAY} and ask it anything, or book a demo for a full walkthrough.`,
   },
-  {
-    q: 'How does the free trial work?',
-    a: `${TRIAL_START_COPY} No credit card required to start. Monthly billing begins after the 30 days unless you cancel.`,
-  },
+  TRIAL_FAQ,
 ];
 
 export default function AiPhoneAnsweringPage() {
@@ -233,7 +232,7 @@ export default function AiPhoneAnsweringPage() {
       <Hero
         title="AI phone answering"
         accent="on the number you already have."
-        lede="The Voice Agent answers your business calls 24/7, books appointments on your calendar, and transfers calls that need a person. Keep your number. Most clients go live within 48 hours."
+        lede="The Voice Agent answers your business calls 24/7, books appointments on your calendar, and passes calls that need a person to your team. Keep your number. Most clients go live within 48 hours."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="pa_hero"
         visual={
@@ -268,8 +267,8 @@ export default function AiPhoneAnsweringPage() {
         <h3>It works on your existing number</h3>
         <p>
           You don’t need a new number or a new phone system. Calls forward from your current business
-          line to the Voice Agent. You choose when: only after hours, only when nobody picks up, or all
-          day. Customers keep dialing the number on your trucks, your website, and your Google listing.
+          line to the Voice Agent, and we confirm the forwarding setup with you during onboarding.
+          Customers keep dialing the number on your trucks, your website, and your Google listing.
         </p>
 
         <h3>What happens on a call, step by step</h3>
@@ -288,8 +287,7 @@ export default function AiPhoneAnsweringPage() {
           </li>
           <li>
             <strong>Booking or routing:</strong> routine requests are booked on your Google or Outlook
-            calendar. Urgent calls go to you or your on-call person. Calls that need a person are
-            transferred under your rules.
+            calendar. Urgent calls go to you or your on-call person under your rules. {TRANSFER_NOTE}
           </li>
           <li>
             <strong>Summary:</strong> you get a text after the call with who called, what they needed,
@@ -300,7 +298,7 @@ export default function AiPhoneAnsweringPage() {
         <h3>Setup within 48 hours</h3>
         <p>
           On an onboarding call, we learn your services, prices, hours, service area, and how you want
-          urgent calls and transfers handled. We build your Voice Agent and send you sample
+          urgent calls and handoffs handled. We build your Voice Agent and send you sample
           conversations to review. Once you approve them, you turn on call forwarding. Most clients go
           live within 48 hours, and custom setups can take a little longer.
         </p>
@@ -308,7 +306,7 @@ export default function AiPhoneAnsweringPage() {
         <h3>What it can and can’t do</h3>
         <p>AI phone answering is good at the calls that follow a pattern:</p>
         <ul>
-          <li>Booking, rescheduling, and confirming appointments</li>
+          <li>Booking new appointments on your calendar</li>
           <li>Answering the same questions you hear every day</li>
           <li>Collecting new customer details accurately, every time</li>
           <li>Sorting urgent calls from routine ones under your rules</li>
@@ -316,8 +314,8 @@ export default function AiPhoneAnsweringPage() {
         <p>
           It isn’t built to replace your judgment. It won’t negotiate a price, diagnose a problem it
           has no information about, or answer questions you haven’t covered. In those cases it does
-          what a good front desk person would: takes the details and passes them on, or transfers the
-          call to your team.
+          what a good front desk person would: takes the details and passes them on to your
+          team.
         </p>
 
         <h3>How it compares with voicemail and phone trees</h3>
@@ -335,9 +333,9 @@ export default function AiPhoneAnsweringPage() {
         <h3>During business hours, too</h3>
         <p>
           Plenty of missed calls happen while the office is open: during lunch, while you’re with a
-          customer, or while you’re already on another call. Many phone systems can forward only the
-          calls your team doesn’t pick up within a few rings. Your staff keep taking the calls they
-          can, and the rest still get answered.
+          customer, or while you’re already on another call. If your phone system supports it, we can
+          set up forwarding so the Voice Agent answers the calls your team doesn’t pick up. We confirm
+          what your line supports during onboarding.
         </p>
 
         <h3>Hear it for yourself</h3>
@@ -351,7 +349,7 @@ export default function AiPhoneAnsweringPage() {
 
       <HowItWorks
         title="From hello to a booked appointment."
-        text="Every plan answers, books, routes, and summarizes. Front Desk adds reminders, missed-call text-back, and review requests."
+        text="Any plan with the Voice Agent answers, books, routes, and summarizes. Front Desk adds the Chat Agent, plus reminders, missed-call text-back, and review requests."
         steps={STEPS}
       />
 

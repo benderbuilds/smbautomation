@@ -72,7 +72,21 @@ export type Step = Card & { plan: string };
 export type Agent = { icon: IconName; name: string; lead: string; points: string[] };
 type Cell = boolean | string;
 export type CompareRow = { row: string; voicemail: Cell; hire: Cell; us: Cell };
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; more?: { href: string; label: string } };
+
+/* The one trial disclosure for keyword-page FAQs (and their FAQ schema). Matches
+   /terms#free-trial: no card to book, card added during onboarding, then monthly
+   billing unless canceled before the trial ends. */
+export const TRIAL_FAQ: Faq = {
+  q: 'How does the free trial work?',
+  a: `No card is needed to book. ${TRIAL_START_COPY} You add a payment card during onboarding. After day 30, your plan is billed monthly at its listed price unless you cancel before the trial ends.`,
+  more: { href: '/terms#free-trial', label: 'Read the full trial terms' },
+};
+
+/* Qualifies every live-transfer claim: transfers are set up and tested per line,
+   and an unanswered transfer falls back to taking the details. */
+export const TRANSFER_NOTE =
+  'Live transfers go to the number you choose once we’ve tested them on your line during setup. If nobody picks up, the Voice Agent takes the details and texts them to you.';
 
 export function faqSchema(faqs: Faq[]) {
   return {
@@ -81,7 +95,10 @@ export function faqSchema(faqs: Faq[]) {
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.more ? `${f.a} ${f.more.label}: https://smbautomation.io${f.more.href}` : f.a,
+      },
     })),
   };
 }
@@ -601,7 +618,15 @@ export function FaqSection({
                   <Icon name="plus" size={18} />
                 </span>
               </summary>
-              <p>{f.a}</p>
+              <p>
+                {f.a}
+                {f.more && (
+                  <>
+                    {' '}
+                    <a href={f.more.href}>{f.more.label}</a>.
+                  </>
+                )}
+              </p>
             </details>
           ))}
         </div>

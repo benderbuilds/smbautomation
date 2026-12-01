@@ -15,6 +15,8 @@ import {
   Team,
   WorksWith,
   faqSchema,
+  TRIAL_FAQ,
+  TRANSFER_NOTE,
   type Agent,
   type Card,
   type CompareRow,
@@ -51,7 +53,7 @@ const HERO_CALL = [
   { from: 'customer', text: 'Hi, I need to get my brakes looked at. They’re squeaking.' },
   { from: 'agent', text: 'Thanks for calling Main Street Auto. I can get you in tomorrow at 8:00 a.m. or 1:30 p.m.' },
   { from: 'customer', text: '1:30 works.' },
-  { from: 'agent', text: 'You’re booked for 1:30 tomorrow. You’ll get a reminder text in the morning.' },
+  { from: 'agent', text: 'You’re booked for 1:30 tomorrow. See you then.' },
 ] as const;
 
 const PROBLEMS: Card[] = [
@@ -142,7 +144,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'What happens when a caller wants a person?',
-    a: 'The Voice Agent answers in your business name and handles the routine requests. When a caller asks for a person, or the call needs one, it transfers the call or takes the details and passes them to your team, under the rules you set.',
+    a: `The Voice Agent answers in your business name and handles the routine requests. When a caller asks for a person, or the call needs one, it takes the details and passes them to your team, under the rules you set. ${TRANSFER_NOTE}`,
   },
   {
     q: 'Should I hire a receptionist or use an AI receptionist?',
@@ -156,10 +158,7 @@ const FAQS: Faq[] = [
     q: 'Can I keep my current business phone number?',
     a: 'Yes. The Voice Agent works with your existing business number, so customers keep calling the number they already know.',
   },
-  {
-    q: 'How does the free trial work?',
-    a: `${TRIAL_START_COPY} No credit card required to start. Monthly billing begins after the 30 days unless you cancel.`,
-  },
+  TRIAL_FAQ,
 ];
 
 export default function AiReceptionistPage() {
@@ -170,7 +169,7 @@ export default function AiReceptionistPage() {
       <Hero
         title="AI receptionist for small business"
         accent="that answers every call."
-        lede="The Front Desk Assistant answers your calls and website chats 24/7, books appointments on your calendar, and hands off to your team when a person is needed."
+        lede="The Front Desk Assistant answers your calls and website chats 24/7 (both on the Front Desk plan, either one on Answer), books appointments on your calendar, and hands off to your team when a person is needed."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="ar_hero"
         visual={
@@ -209,8 +208,8 @@ export default function AiReceptionistPage() {
         </p>
         <ul>
           <li>
-            <strong>Booking and rescheduling:</strong> it offers open times and puts the appointment on
-            your Google or Outlook calendar.
+            <strong>Booking:</strong> it offers open times and puts the appointment on your Google
+            or Outlook calendar.
           </li>
           <li>
             <strong>Common questions:</strong> hours, location, prices, service area, and policies,
@@ -225,11 +224,11 @@ export default function AiReceptionistPage() {
           </li>
           <li>
             <strong>Website visitors:</strong> the Chat Agent answers the same questions in a chat
-            window and books from there.
+            window and books from there (Front Desk plan, or Answer with chat).
           </li>
         </ul>
         <p>
-          After every call, you get a text summary. On the Front Desk plan, you also get transcripts and
+          With the Voice Agent, you get a text summary after every call. On the Front Desk plan, you also get transcripts and
           recordings, so you can see exactly what was said.
         </p>
 
@@ -237,8 +236,9 @@ export default function AiReceptionistPage() {
         <p>
           A good AI receptionist knows its limits. It doesn’t guess at answers you haven’t given it, and
           it doesn’t make judgment calls that belong to you. When a caller needs a person, it takes the
-          details and passes them on, or transfers the call to your team.
+          details and passes them on to your team.
         </p>
+        <p>{TRANSFER_NOTE}</p>
 
         <h3>AI receptionist or a new hire?</h3>
         <p>
@@ -306,7 +306,7 @@ export default function AiReceptionistPage() {
 
       <HowItWorks
         title="Everything a front desk does, around the clock."
-        text="Every plan answers and books. Front Desk adds reminders, missed-call text-back, and review requests."
+        text="Every plan answers and books. Front Desk includes both agents, plus reminders, missed-call text-back, and review requests."
         steps={STEPS}
       />
 

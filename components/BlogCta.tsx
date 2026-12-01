@@ -3,6 +3,8 @@
 import BookingLink from '@/components/BookingLink';
 import Icon from '@/components/Icon';
 import { track } from '@/lib/analytics';
+import { blogCtaEvent } from '@/lib/blogCta';
+import type { BookingFlow } from '@/lib/booking';
 import site from '@/components/Site.module.css';
 import s from './BlogCta.module.css';
 
@@ -24,7 +26,10 @@ export default function BlogCta({
   variant: 'workflow' | 'broad';
   slug: string;
 }) {
-  const onClick = () => track('blog_cta_click', { article_slug: slug, variant });
+  const onClick = (flow: BookingFlow) => () => {
+    const { event, params } = blogCtaEvent(flow, slug, variant);
+    track(event, params);
+  };
   const copy = COPY[variant];
 
   return (
@@ -34,15 +39,18 @@ export default function BlogCta({
       </h2>
       <p className={s.body}>{copy.body}</p>
       <div className={s.actions}>
-        <BookingLink flow="trial" location="blog_cta" className={site.btnAccent} onClick={onClick}>
+        <BookingLink flow="trial" location="blog_cta" className={site.btnAccent} onClick={onClick('trial')}>
           Start your free trial
           <Icon name="arrow" size={18} />
         </BookingLink>
-        <BookingLink flow="demo" location="blog_cta" className={site.btnGlass} onClick={onClick}>
+        <BookingLink flow="demo" location="blog_cta" className={site.btnGlass} onClick={onClick('demo')}>
           Book a demo
         </BookingLink>
       </div>
-      <p className={s.fine}>30-day free trial. No credit card required.</p>
+      <p className={s.fine}>
+        No card is needed to book. You add a payment card during onboarding.{' '}
+        <a href="/terms#free-trial">Trial terms</a>
+      </p>
     </aside>
   );
 }

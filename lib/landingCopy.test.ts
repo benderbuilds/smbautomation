@@ -22,12 +22,32 @@ const BANNED = [
   /cancel any time/i,
   /every call and website chat/i, // the Answer plan is voice OR chat
   /adds the Chat Agent alongside/i,
+  // PR #14 owner review: unverified phone capabilities and an incomplete trial disclosure
+  /resched/i,
+  /confirming appointments/i,
+  /No credit card required to start/i,
+  /Every plan answers, (routes|books, routes)/i, // routing and summaries are voice-only
+  /Many phone systems can forward/i,
+  /We build your Voice Agent and Chat Agent/i,
 ];
 
 describe('keyword landing page copy', () => {
   for (const { href, src } of pages) {
     it(`${href} avoids unsupported claims`, () => {
       for (const re of BANNED) expect(src, `${href} ${re}`).not.toMatch(re);
+    });
+
+    it(`${href} uses the shared trial disclosure`, () => {
+      expect(src).toMatch(/TRIAL_FAQ\b/);
+    });
+
+    it(`${href} labels voice-only steps`, () => {
+      // Urgent routing and call summaries are voice-only in PLANS, so they can't be "All plans".
+      expect(src).not.toMatch(/plan: 'All plans',\s+title: '(Route|Summarize|Book or route)/);
+    });
+
+    it(`${href} qualifies transfers to the confirmed setup`, () => {
+      if (/transfer/i.test(src)) expect(src).toMatch(/TRANSFER_NOTE/);
     });
 
     it(`${href} has its own social image and Twitter tags`, () => {
