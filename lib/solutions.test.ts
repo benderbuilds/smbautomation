@@ -7,7 +7,11 @@ import sitemap from '../app/sitemap';
 const root = path.resolve(__dirname, '..');
 
 describe('SOLUTIONS', () => {
-  it.todo('every solution has a route');
+  it('every solution has a route', () => {
+    for (const s of SOLUTIONS) {
+      expect(fs.existsSync(path.join(root, 'app/(site)', s.href, 'page.tsx')), s.href).toBe(true);
+    }
+  });
 
   it('titles, descriptions and hrefs are unique', () => {
     for (const key of ['href', 'title', 'description', 'label'] as const) {
