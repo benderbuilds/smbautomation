@@ -74,12 +74,12 @@ type Cell = boolean | string;
 export type CompareRow = { row: string; voicemail: Cell; hire: Cell; us: Cell };
 export type Faq = { q: string; a: string; more?: { href: string; label: string } };
 
-/* The one trial disclosure for keyword-page FAQs (and their FAQ schema). Matches
-   /terms#free-trial: no card to book, card added during onboarding, then monthly
-   billing unless canceled before the trial ends. */
+/* The one trial disclosure for keyword-page FAQs (and their FAQ schema). Owner's
+   terms (2026-11-30): no credit card to start; a payment method is collected before
+   billing begins at the 30-day mark, then monthly billing unless canceled. */
 export const TRIAL_FAQ: Faq = {
   q: 'How does the free trial work?',
-  a: `No card is needed to book. ${TRIAL_START_COPY} You add a payment card during onboarding. After day 30, your plan is billed monthly at its listed price unless you cancel before the trial ends.`,
+  a: `${TRIAL_START_COPY} No credit card required to start. We collect a payment method before your plan’s monthly billing begins at the 30-day mark, and you can cancel before then without being charged.`,
   more: { href: '/terms#free-trial', label: 'Read the full trial terms' },
 };
 

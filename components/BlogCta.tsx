@@ -48,7 +48,7 @@ export default function BlogCta({
         </BookingLink>
       </div>
       <p className={s.fine}>
-        No card is needed to book. You add a payment card during onboarding.{' '}
+        30-day free trial. No credit card required.{' '}
         <a href="/terms#free-trial">Trial terms</a>
       </p>
     </aside>
