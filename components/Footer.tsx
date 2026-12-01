@@ -3,6 +3,7 @@ import BookingLink from './BookingLink';
 import Icon from './Icon';
 import { HELLO_EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/booking';
 import { INDUSTRIES } from '@/lib/industries';
+import { SOLUTIONS } from '@/lib/solutions';
 import s from './Footer.module.css';
 
 const COLUMNS = [
@@ -17,6 +18,7 @@ const COLUMNS = [
     ],
   },
   { title: 'Industries', links: INDUSTRIES },
+  { title: 'Solutions', links: SOLUTIONS.map(({ href, label }) => ({ href, label })) },
   {
     title: 'Company',
     links: [

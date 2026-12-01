@@ -1,4 +1,5 @@
-/* Shared page sections for the homepage and every /industries/* page. Each page
+/* Shared page sections for the homepage, every /industries/* page, and the keyword
+   landing pages (lib/solutions.ts). Each page
    passes its own copy; layout, pricing, contact details, and the team block stay
    identical so industry pages match the homepage section for section. */
 
@@ -252,6 +253,32 @@ export function Problem({
             <p className={s.body}>{p.body}</p>
           </article>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* Long-form guide text for keyword landing pages: the section that sets each page
+   apart for its search. Children are plain h2/h3/p/ul/ol elements. */
+export function Guide({
+  kicker,
+  title,
+  children,
+}: {
+  kicker: string;
+  title: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className={`${s.section} ${s.tinted}`} aria-labelledby="guide-title">
+      <div className={s.guide}>
+        <div className={s.head}>
+          <p className={s.kicker}>{kicker}</p>
+          <h2 id="guide-title" className={s.h2}>
+            {title}
+          </h2>
+        </div>
+        <div className={s.prose}>{children}</div>
       </div>
     </section>
   );
