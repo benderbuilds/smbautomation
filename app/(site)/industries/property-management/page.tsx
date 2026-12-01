@@ -82,7 +82,7 @@ const STEPS: Step[] = [
     icon: 'calendar',
     plan: 'All plans',
     title: 'Route and book',
-    body: 'Sends emergencies to your on-call contact and books showings on your leasing calendar.',
+    body: 'Books showings on your leasing calendar. With the Voice Agent, emergency calls go to your on-call contact.',
   },
   {
     icon: 'bell',
@@ -228,11 +228,11 @@ const AGENTS: Agent[] = [
 
 const COMPARE: CompareRow[] = [
   { row: 'Answers maintenance calls 24/7', voicemail: false, hire: true, us: true },
-  { row: 'Sorts emergencies from routine requests by your rules', voicemail: false, hire: 'Depends on the script', us: true },
+  { row: 'Sorts emergency calls from routine requests by your rules', voicemail: false, hire: 'Depends on the script', us: 'Voice Agent' },
   { row: 'Books showings on your leasing calendar', voicemail: false, hire: 'Varies by service', us: true },
   { row: 'Answers leasing questions on your website', voicemail: false, hire: 'Varies by service', us: 'Chat Agent' },
   { row: 'Cost in a busy month', voicemail: 'Free', hire: 'Often rises with every minute', us: 'Same flat price' },
-  { row: 'Monthly cost', voicemail: 'Free', hire: 'Per minute or per call', us: 'From $397' },
+  { row: 'Monthly cost', voicemail: 'Free', hire: 'Per minute or per call', us: '$397/mo for voice or chat; $797/mo for both' },
 ];
 
 const FAQS: Faq[] = [
@@ -383,7 +383,7 @@ export default function PropertyManagementPage() {
 
       <HowItWorks
         title="From the midnight leak to the signed lease."
-        text="Every plan answers, routes, and books. Front Desk adds the reminders and review requests that keep units full."
+        text="Every plan answers and books. Emergency-call routing comes with the Voice Agent. Front Desk adds the reminders and review requests that keep units full."
         steps={STEPS}
       />
 
