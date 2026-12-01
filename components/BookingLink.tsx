@@ -17,11 +17,14 @@ export default function BookingLink({
   flow,
   location,
   className,
+  onClick,
   children,
 }: {
   flow: BookingFlow;
   location: string;
   className?: string;
+  /** Extra click handler, e.g. the blog CTA's own blog_cta_click event. */
+  onClick?: () => void;
   children: React.ReactNode;
 }) {
   const base = BOOKING[flow].path;
@@ -35,7 +38,10 @@ export default function BookingLink({
     <Link
       href={href}
       className={className}
-      onClick={() => track('booking_cta_click', { flow, location })}
+      onClick={() => {
+        track('booking_cta_click', { flow, location });
+        onClick?.();
+      }}
     >
       {children}
     </Link>

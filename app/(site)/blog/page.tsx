@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Icon from '@/components/Icon';
+import { formatPostDate } from '@/lib/formatDate';
 import { getAllPosts } from '@/lib/posts';
+import site from '@/components/Site.module.css';
 import s from './page.module.css';
 
 export const metadata: Metadata = {
@@ -14,33 +17,40 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className={s.hero}>
-        <div className={s.heroInner}>
-          <span className="eyebrow-light">From the Blog</span>
-          <h1 className={s.headline}>Automation insights for business owners</h1>
-          <p className={s.heroSub}>
-            No fluff, no jargon. Practical advice on where automation moves the needle.
+      <section className={s.header} aria-labelledby="blog-title">
+        <div className={site.heroGlow} aria-hidden="true" />
+        <div className={s.headerInner}>
+          <p className={site.kicker}>Blog</p>
+          <h1 id="blog-title" className={s.h1}>
+            Practical playbooks for <span className={site.h1Accent}>busy business owners.</span>
+          </h1>
+          <p className={s.lede}>
+            No fluff, no jargon. Plain advice on answering every call, following up, and booking more
+            of the work you already earn.
           </p>
         </div>
       </section>
 
-      <div className={s.body}>
-        <div className={s.grid}>
-          {posts.map(post => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className={s.card}>
-              <div className={s.tag}>{post.tag}</div>
-              <div className={s.title}>{post.title}</div>
-              <p className={s.excerpt}>{post.excerpt}</p>
-              <div className={s.meta}>
-                <span>{new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-                <span>·</span>
-                <span>{post.readTime}</span>
-              </div>
-              <div className={s.cta}>Read article →</div>
-            </Link>
+      <section className={s.body} aria-label="All articles">
+        <ul className={s.grid}>
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}`} className={s.card}>
+                <span className={s.meta}>
+                  <span className={s.tag}>{post.tag}</span>
+                  <span>{formatPostDate(post.date)}</span>
+                </span>
+                <span className={s.title}>{post.title}</span>
+                <span className={s.excerpt}>{post.excerpt}</span>
+                <span className={s.more}>
+                  Read article
+                  <Icon name="arrow" size={16} />
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </section>
     </>
   );
 }
