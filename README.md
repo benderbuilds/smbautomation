@@ -41,7 +41,8 @@ npm run check:copy  # fails on em dashes in tsx
 | `/industries/home-services` | Home Services (HVAC, plumbing, electrical) landing page, same structure. New industry pages are registered in `lib/industries.ts` (nav and footer) and `app/sitemap.ts`. |
 | `/start-trial` | Embeds the GHL free trial calendar (signup form, optional SMS consent, onboarding call). Booking the onboarding call starts the 30-day trial. noindex. |
 | `/book-demo` | Embeds the GHL demo calendar. A demo booking does not start a trial. noindex. |
-| `/blog` and `/blog/[slug]` | MDX blog, statically generated from `content/blog/`. |
+| `/after-hours-answering-service`, `/ai-receptionist-for-small-business`, `/ai-answering-service`, `/ai-phone-answering` | Keyword landing pages built from the shared sections plus a long-form `Guide` section. Titles, descriptions and the footer Solutions column come from `lib/solutions.ts`; `lib/solutions.test.ts` checks each has a route, a sitemap entry and unique metadata. |
+| `/blog` and `/blog/[slug]` | MDX blog, statically generated from `content/blog/` (GitHub-flavored markdown via `remark-gfm`, so tables render). Uses the light-glass look. |
 | `/privacy`, `/terms` | Legal pages. |
 | `/roofers`, `/roofers/thank-you` | Paid-traffic landing page for the roofer Meta campaign (noindex, no site nav, not in the sitemap). Audit form, then the thank-you page embeds Calendly prefilled with the lead's name and email. |
 | `/api/roofer-audit` | Roofer audit form handler: validates, writes a row to the `RooferAudit` sheet, emails both sides, and sends a server-side Meta `Lead` event that deduplicates against the browser pixel by `event_id`. |
