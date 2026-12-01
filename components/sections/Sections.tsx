@@ -83,10 +83,11 @@ export const TRIAL_FAQ: Faq = {
   more: { href: '/terms#free-trial', label: 'Read the full trial terms' },
 };
 
-/* Qualifies every live-transfer claim: transfers are set up and tested per line,
-   and an unanswered transfer falls back to taking the details. */
+/* Qualifies every live-transfer claim: transfers are set up and tested per line.
+   No promise about what happens if the transfer number rings out or goes to
+   voicemail: HighLevel doesn't document the AI getting the caller back. */
 export const TRANSFER_NOTE =
-  'Live transfers go to the number you choose once we’ve tested them on your line during setup. If nobody picks up, the Voice Agent takes the details and texts them to you.';
+  'Live transfers go to the number you choose once we’ve tested them on your line during setup.';
 
 export function faqSchema(faqs: Faq[]) {
   return {
