@@ -38,14 +38,14 @@ const URL = 'https://smbautomation.io/roofers';
 export const metadata: Metadata = {
   title: { absolute: 'AI Receptionist for Roofers | SMB Automation' },
   description:
-    'The Front Desk Assistant answers your roofing company’s calls 24/7, gets the address and roof problem, and books the inspection on your calendar. $397 a month, 30-day free trial.',
+    'An after-hours answering service for roofers. The Voice Agent answers after you close and books the inspection. Your office keeps the day. Voice Agent from $397/mo.',
   alternates: { canonical: URL },
   // Paid-traffic page: keep it out of search so it doesn't compete with the main site.
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'The AI receptionist for roofers that books the inspection',
+    title: 'After-hours answering for roofers that books the inspection',
     description:
-      'Answers every homeowner call in your company name, day or night, and books the inspection on your calendar. One flat monthly price.',
+      'Your office answers during the day. After you close, the Voice Agent answers in your company name and books the inspection. One flat monthly price.',
     url: URL,
     siteName: 'SMB Automation',
     type: 'website',
@@ -70,13 +70,13 @@ const PROBLEMS: Card[] = [
   },
   {
     icon: 'phone',
-    title: 'You can’t answer from a ladder',
-    body: 'Most calls come in while you and your crew are working. By the time you call back at lunch, they’ve booked someone else.',
+    title: 'Storms don’t keep office hours',
+    body: 'Hail hits at 8 p.m. and homeowners start calling that night. By the time your office opens, they’ve booked someone else.',
   },
   {
     icon: 'calendar',
-    title: 'Storm weeks bury the office',
-    body: 'After hail, the phone rings all day. Taking down addresses and booking inspections eats the hours you need to sell and build.',
+    title: 'Website leads wait until morning',
+    body: 'Homeowners fill out your site at night after they spot the damage. A form that sits until 8 a.m. is a lead someone else calls first.',
   },
 ];
 
@@ -85,7 +85,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer',
-    body: 'Picks up every call or website chat in your company name, day or night.',
+    body: 'Your office takes calls during business hours. After you close, the Voice Agent answers. The Chat Agent answers website visitors any time.',
   },
   {
     icon: 'calendar',
@@ -176,7 +176,9 @@ const SCENARIOS: Scenario[] = [
     place: 'Business line',
     lines: [
       { from: 'customer', text: 'I have an inspection Thursday morning, but something came up. Can we move it?' },
-      { from: 'agent', text: 'No problem. I can move it to Friday at 10:00 a.m. or Monday at 9:00 a.m.' },
+      { from: 'agent', text: 'Sure. What’s the name and address on the appointment?' },
+      { from: 'customer', text: 'Dana Ruiz, 1820 Maple Ridge Drive.' },
+      { from: 'agent', text: 'Thanks, Dana. I found it. I can move it to Friday at 10:00 a.m. or Monday at 9:00 a.m.' },
       { from: 'customer', text: 'Friday works.' },
       { from: 'agent', text: 'Done. You’re set for Friday at 10:00 a.m. at the same address.' },
     ],
@@ -194,11 +196,11 @@ const AGENTS: Agent[] = [
   {
     icon: 'phone',
     name: 'Voice Agent',
-    lead: 'Answers your business line for homeowners, adjusters, and suppliers, any hour.',
+    lead: 'Your after-hours answering service. Your office answers during the day, and the Voice Agent picks up once you close.',
     points: [
-      'Answers in your company name, 24/7',
+      'Answers nights, weekends, and holidays in your company name',
       'Gets the address, roof problem, and callback number',
-      'Books and reschedules inspections on your calendar',
+      'Books inspections, and moves one after verifying the caller',
       'Routes active leaks to your on-call contact',
       'Texts you a summary after every call',
       'Works with your existing business number',
@@ -207,7 +209,7 @@ const AGENTS: Agent[] = [
   {
     icon: 'chat',
     name: 'Chat Agent',
-    lead: 'Turns the homeowners on your website tonight into booked inspections.',
+    lead: 'Captures the homeowners on your website automatically and books the inspection, day or night.',
     points: [
       'Answers service area, warranty, and insurance questions from your policies',
       'Books inspections on your calendar',
@@ -218,8 +220,8 @@ const AGENTS: Agent[] = [
 ];
 
 const COMPARE: CompareRow[] = [
-  { row: 'Answers while your crew is on a roof', voicemail: false, hire: true, us: true },
-  { row: 'Answers nights, weekends, and storm weeks', voicemail: false, hire: false, us: true },
+  { row: 'Answers calls after your office closes', voicemail: false, hire: false, us: 'Voice Agent' },
+  { row: 'Captures website leads 24/7', voicemail: false, hire: false, us: 'Chat Agent' },
   { row: 'Sends active leaks to your on-call contact', voicemail: false, hire: 'Office hours only', us: 'Voice Agent' },
   { row: 'Books inspections on your calendar', voicemail: false, hire: true, us: true },
   { row: 'Monthly cost', voicemail: 'Free', hire: 'Salary, taxes, and benefits', us: '$397/mo for voice or chat; $797/mo for both' },
@@ -231,8 +233,12 @@ const FAQS: Faq[] = [
     a: 'The Voice Agent answers in your company name and gets the address, the problem, and a callback number. Active leaks go to your on-call contact by call and text. Everything else gets an inspection booked or a text summary for the morning.',
   },
   {
+    q: 'Will homeowners still reach a person during business hours?',
+    a: 'Yes. During business hours, calls ring your office the way they do now. The Voice Agent answers after you close, on weekends, and on holidays. We set your hours with you during setup.',
+  },
+  {
     q: 'Can it book inspections on my calendar?',
-    a: 'Yes. It books and reschedules inspections on your Google or Outlook calendar, using the hours and service area you set.',
+    a: 'Yes. Both agents can book inspections on a connected Google or Outlook calendar, using the hours and service area you set. The Voice Agent can also move an existing inspection after verifying the caller, when rescheduling is turned on for that calendar.',
   },
   {
     q: 'Can it answer questions about insurance claims?',
@@ -273,10 +279,10 @@ export default function RoofersPage() {
       </header>
 
       <Hero
-        title="Roofing calls answered."
+        title="After-hours calls answered."
         accent="Inspections booked."
-        lede="The Front Desk Assistant is an AI receptionist for roofing companies. It answers your business line 24/7 in your company name, gets the homeowner’s address and roof problem, and books the inspection on your calendar. Active leaks go straight to your on-call contact."
-        points={['$397/mo, one flat price', 'Keep your business number', 'No setup fee']}
+        lede="An after-hours answering service for roofing companies. Your office answers during the day. After you close, the Voice Agent answers in your company name, gets the address and roof problem, and books the inspection. Active leaks go straight to your on-call contact."
+        points={['Voice Agent from $397/mo', 'Keep your business number', 'No setup fee']}
         location="roofers_hero"
         visual={
           <>
@@ -315,7 +321,7 @@ export default function RoofersPage() {
         }
       />
 
-      <Problem title="The job goes to the roofer who answers." problems={PROBLEMS} hireLabel="Office manager" />
+      <Problem title="The storm call goes to the roofer who answers." problems={PROBLEMS} hireLabel="Your office" />
 
       <HowItWorks
         title="From the storm call to the five-star review."
@@ -330,11 +336,11 @@ export default function RoofersPage() {
         <ScenarioTabs scenarios={SCENARIOS} customerLabel="Homeowner" />
       </Examples>
 
-      <Agents tinted title="One Front Desk Assistant. Two agents working while you’re on the roof." agents={AGENTS} />
+      <Agents tinted title="Chat on your website. Voice after hours." agents={AGENTS} />
 
       <Pricing locationPrefix="roofers_" />
 
-      <Compare title="More coverage than a hire. More than voicemail ever will." rows={COMPARE} hireLabel="Office manager" />
+      <Compare title="Covers the hours your office can’t." rows={COMPARE} hireLabel="Office manager" />
 
       <Team location="roofers_team" />
 
