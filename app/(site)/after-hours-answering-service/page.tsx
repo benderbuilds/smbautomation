@@ -80,7 +80,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer after hours',
-    body: 'Picks up your calls or website chats in your business name on nights, weekends, and holidays.',
+    body: 'Choose after-hours phone answering or 24/7 website chat with Answer ($397/month). Front Desk ($797/month) includes both.',
   },
   {
     icon: 'bell',

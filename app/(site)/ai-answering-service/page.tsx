@@ -78,7 +78,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer',
-    body: 'Answers your calls after hours and your website chats 24/7, in your business name, for one flat monthly price.',
+    body: 'Choose after-hours phone answering or 24/7 website chat with Answer ($397/month). Front Desk ($797/month) includes both.',
   },
   {
     icon: 'calendar',
@@ -150,7 +150,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Is an AI answering service a good fit for a small business?',
-    a: 'It’s a good fit if you miss calls while you work, get calls after hours, or answer the same questions every day. It’s less useful if you get very few calls and are always at your desk to answer them.',
+    a: 'It’s a good fit if you get calls after hours, have website visitors who leave without booking, or answer the same questions every day. It’s less useful if you rarely get calls after you close.',
   },
   {
     q: 'What happens to calls it can’t handle?',
@@ -282,7 +282,7 @@ export default function AiAnsweringServicePage() {
         <h3>Working out whether it pays for itself</h3>
         <p>
           Start with what one new customer is worth to you. Then think about how many calls go to
-          voicemail in a typical week, especially after hours and while you’re with customers. If the
+          voicemail in a typical week after hours and on weekends. If the
           service books even a few of those calls a month, it can cover its own cost. The free
           trial lets you check that against your real calls before you pay anything.
         </p>

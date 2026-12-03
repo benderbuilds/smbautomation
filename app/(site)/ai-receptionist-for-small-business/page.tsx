@@ -59,8 +59,8 @@ const HERO_CALL = [
 const PROBLEMS: Card[] = [
   {
     icon: 'user',
-    title: 'You are the receptionist',
-    body: 'The owner answers the phone between jobs, during appointments, and after dinner. Something always gets dropped.',
+    title: 'You are the after-hours receptionist',
+    body: 'Once the office closes, the calls go to your cell. You answer at dinner, on weekends, and on vacation. Something always gets dropped.',
   },
   {
     icon: 'voicemail',
@@ -79,7 +79,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Greet',
-    body: 'Answers your website chats 24/7 and your calls after hours, in your business name.',
+    body: 'Choose after-hours phone answering or 24/7 website chat with Answer ($397/month). Front Desk ($797/month) includes both.',
   },
   {
     icon: 'calendar',
@@ -130,10 +130,8 @@ const AGENTS: Agent[] = [
 
 const COMPARE: CompareRow[] = [
   { row: 'Answers nights, weekends, and holidays', voicemail: false, hire: false, us: true },
-  { row: 'Answers during lunch breaks and busy hours', voicemail: false, hire: false, us: true },
   { row: 'Books appointments on your calendar', voicemail: false, hire: true, us: true },
   { row: 'Answers website visitors too', voicemail: false, hire: 'Sometimes', us: 'Chat Agent' },
-  { row: 'Covers sick days and vacations', voicemail: true, hire: false, us: true },
   { row: 'Monthly cost', voicemail: 'Free', hire: 'Salary, taxes, and benefits', us: 'From $397' },
 ];
 
@@ -152,7 +150,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Should I hire a receptionist or use an AI receptionist?',
-    a: 'It depends on the work. A person is the right choice for in-person check-in, complex conversations, and back-office work. An AI receptionist covers the phone and website around the clock, including nights, weekends, and busy hours. Many businesses use both: the AI handles the calls the team can’t get to.',
+    a: 'It depends on the work. A person is the right choice for in-person check-in, complex conversations, and back-office work. An AI receptionist covers the hours your team doesn’t: calls on nights, weekends, and holidays, plus your website around the clock. Many businesses use both: the team answers during the day and the AI answers after close.',
   },
   {
     q: 'What can it not do?',
@@ -252,14 +250,14 @@ export default function AiReceptionistPage() {
         </p>
         <p>
           An AI receptionist costs a flat monthly fee, starts working within days, and covers nights,
-          weekends, and lunch breaks. It isn’t a replacement for every person on your team. A person is
+          weekends, and holidays. It isn’t a replacement for every person on your team. A person is
           still the right choice for in-person check-in and complicated conversations. The AI handles
           the steady stream of calls and chats that pull your team away from that work.
         </p>
 
         <h3>How to tell if you need one</h3>
         <ul>
-          <li>You or your team regularly miss calls while working with customers.</li>
+          <li>Someone on your team takes after-hours calls on a personal cell.</li>
           <li>Calls after hours go to voicemail, and some of those callers never call back.</li>
           <li>Your website gets visitors who leave without booking.</li>
           <li>You answer the same five questions on the phone every day.</li>

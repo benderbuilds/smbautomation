@@ -61,8 +61,8 @@ const HERO_CALL = [
 const PROBLEMS: Card[] = [
   {
     icon: 'phone',
-    title: 'The phone rings while you’re working',
-    body: 'You can stop the job to answer, or let it ring. Either way, someone loses.',
+    title: 'The phone rings after you close',
+    body: 'Callers don’t stop at 5. After hours, every call goes to voicemail or to your personal cell.',
   },
   {
     icon: 'voicemail',
@@ -108,7 +108,7 @@ const SCENARIOS: Scenario[] = [
     id: 'new-customer',
     tab: 'New customer booking',
     channel: 'Voice Agent',
-    time: '12:20 p.m.',
+    time: '8:20 p.m.',
     place: 'Fresh Start Carpet Care',
     lines: [
       { from: 'customer', text: 'Hi, can I get my carpets cleaned this week? It’s a three-bedroom.' },
@@ -128,7 +128,7 @@ const SCENARIOS: Scenario[] = [
     id: 'existing-customer',
     tab: 'Existing customer question',
     channel: 'Voice Agent',
-    time: '5:50 p.m.',
+    time: '7:50 p.m.',
     place: 'Main line',
     lines: [
       { from: 'customer', text: 'You cleaned our carpets last month. Is it safe to use a spot cleaner on them?' },
@@ -148,7 +148,7 @@ const SCENARIOS: Scenario[] = [
     id: 'transfer',
     tab: 'Needs a person',
     channel: 'Voice Agent',
-    time: '2:35 p.m.',
+    time: 'Saturday, 10:35 a.m.',
     place: 'Main line',
     lines: [
       { from: 'customer', text: 'I want to talk to the owner about a quote for our whole office building.' },
@@ -334,12 +334,11 @@ export default function AiPhoneAnsweringPage() {
           would from a great front desk person, without paying for one to sit by the phone all day.
         </p>
 
-        <h3>During business hours, too</h3>
+        <h3>Business hours stay with your team</h3>
         <p>
-          Plenty of missed calls happen while the office is open: during lunch, while you’re with a
-          customer, or while you’re already on another call. If your phone system supports it, we can
-          set up forwarding so the Voice Agent answers the calls your team doesn’t pick up. We confirm
-          what your line supports during onboarding.
+          During business hours, calls ring your team the way they do now. Calls go to the Voice Agent
+          after you close, on weekends, and on holidays. We set your hours and confirm what your phone
+          line supports during onboarding.
         </p>
 
         <h3>Hear it for yourself</h3>

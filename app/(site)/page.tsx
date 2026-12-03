@@ -67,7 +67,7 @@ const PROBLEMS: Card[] = [
 ];
 
 const STEPS: Step[] = [
-  { icon: 'phone', plan: 'All plans', title: 'Answer', body: 'The Chat Agent answers website visitors any hour. The Voice Agent answers your calls after you close.' },
+  { icon: 'phone', plan: 'All plans', title: 'Answer', body: 'Choose after-hours phone answering or 24/7 website chat with Answer ($397/month). Front Desk ($797/month) includes both.' },
   { icon: 'calendar', plan: 'All plans', title: 'Book', body: 'Collects the job details and books an open time on your calendar.' },
   { icon: 'bell', plan: 'Front Desk', title: 'Remind', body: 'Texts customers before their appointment so fewer people forget.' },
   { icon: 'star', plan: 'Front Desk', title: 'Ask for a review', body: 'Invites customers to leave an honest Google review after the job.' },
