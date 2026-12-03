@@ -30,12 +30,12 @@ const URL = 'https://smbautomation.io/industries/home-services';
 export const metadata: Metadata = {
   title: { absolute: 'AI Receptionist for Home Services | SMB Automation' },
   description:
-    'The Front Desk Assistant answers calls and website chats for HVAC, plumbing, and electrical companies 24/7, books jobs on your calendar, and sends emergencies to your on-call tech. 30-day free trial.',
+    'An after-hours answering service and website chat for HVAC, plumbing, and electrical companies. Books jobs on your calendar and sends emergencies to your on-call tech. 30-day free trial.',
   alternates: { canonical: URL },
   openGraph: {
     title: 'The furnace quit at 2 AM. We picked up. | SMB Automation',
     description:
-      'The Front Desk Assistant for home service companies: a Voice Agent and Chat Agent that answer while your crew is on the job, book service calls, and route emergencies under your rules.',
+      'After-hours answering for home service companies: a Voice Agent for calls after you close and a Chat Agent for website leads 24/7. Books service calls and routes emergencies under your rules.',
     url: URL,
     siteName: 'SMB Automation',
     type: 'website',
@@ -59,8 +59,8 @@ const PROBLEMS: Card[] = [
   },
   {
     icon: 'user',
-    title: 'Your techs can’t answer from a crawl space',
-    body: 'When the crew is on a job, the phone rings out. The callback happens at 5 p.m., after they booked someone else.',
+    title: 'Website leads wait until morning',
+    body: 'A homeowner fills out your form at 9 p.m. If nobody replies until the office opens, they’ve already called someone else.',
   },
   {
     icon: 'clock',
@@ -74,13 +74,13 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer',
-    body: 'Picks up every call and website chat in your company name, including nights, weekends, and busy season.',
+    body: 'Choose after-hours phone answering or 24/7 website chat with Answer ($397/month). Front Desk ($797/month) includes both.',
   },
   {
     icon: 'calendar',
     plan: 'All plans',
     title: 'Book and route',
-    body: 'Books service calls and estimates on your calendar and sends true emergencies to your on-call tech.',
+    body: 'Both agents book service calls and estimates. With the Voice Agent, urgent calls go to your on-call tech.',
   },
   {
     icon: 'bell',
@@ -141,8 +141,8 @@ const SCENARIOS: Scenario[] = [
     id: 'service-call',
     tab: 'Service call',
     channel: 'Voice Agent',
-    time: '10:40 a.m.',
-    place: 'Main line, crew on a job',
+    time: '8:25 p.m.',
+    place: 'Main line, office closed',
     lines: [
       { from: 'customer', text: 'Half the outlets in my kitchen stopped working. I already checked the breaker.' },
       { from: 'agent', text: 'Thanks for checking that. Do you smell anything burning or see any scorch marks?' },
@@ -154,7 +154,7 @@ const SCENARIOS: Scenario[] = [
       tone: 'booked',
       label: 'Job booked',
       title: 'Tomorrow 8 to 10 a.m. · Kitchen outlets out',
-      text: 'Booked while your electricians stayed on the job they were already doing.',
+      text: 'Booked overnight and waiting on the calendar when your office opens.',
     },
   },
   {
@@ -203,9 +203,9 @@ const AGENTS: Agent[] = [
   {
     icon: 'phone',
     name: 'Voice Agent',
-    lead: 'Answers your business line while your crew is under a sink, in an attic, or off the clock.',
+    lead: 'Answers your business line after the office closes: nights, weekends, and holidays.',
     points: [
-      'Answers in your company name, 24/7',
+      'Answers after hours in your company name',
       'Books service calls and estimates on your calendar',
       'Routes emergencies to your on-call tech',
       'Texts you a summary after every call',
@@ -227,7 +227,7 @@ const AGENTS: Agent[] = [
 ];
 
 const COMPARE: CompareRow[] = [
-  { row: 'Answers nights, weekends, and busy season', voicemail: false, hire: false, us: true },
+  { row: 'Answers nights, weekends, and holidays', voicemail: false, hire: false, us: true },
   { row: 'Sends emergencies to your on-call tech', voicemail: false, hire: 'Office hours only', us: true },
   { row: 'Books the job on your calendar', voicemail: false, hire: true, us: true },
   { row: 'Answers website visitors too', voicemail: false, hire: 'Sometimes', us: 'Chat Agent' },
@@ -236,8 +236,12 @@ const COMPARE: CompareRow[] = [
 
 const FAQS: Faq[] = [
   {
+    q: 'Will customers still reach a real person during business hours?',
+    a: 'Yes. During your business hours, calls ring your team the way they do now. The Voice Agent answers after you close, on weekends and on holidays. We set your hours with you during setup.',
+  },
+  {
     q: 'Does this replace our dispatcher or office manager?',
-    a: 'No. The Front Desk Assistant takes the calls and chats your team can’t get to, books the simple ones, and hands off anything that needs a person. Your office stops chasing missed calls and spends that time on the work only they can do.',
+    a: 'No. Your office keeps answering during business hours. The Front Desk Assistant takes the after-hours calls and the website chats, books the simple ones, and hands off anything that needs a person. Your office starts the day with jobs booked instead of voicemails to return.',
   },
   {
     q: 'Who decides what counts as an emergency?',
@@ -269,7 +273,7 @@ export default function HomeServicesPage() {
       <Hero
         title={<>The furnace quit at 2&nbsp;AM.</>}
         accent="We picked up."
-        lede="The Front Desk Assistant answers calls and website chats for HVAC, plumbing, and electrical companies 24/7. Jobs land on your calendar. Emergencies reach your on-call tech."
+        lede="Your office answers during business hours. After you close, the Voice Agent answers for your HVAC, plumbing, or electrical company, and the Chat Agent books website leads around the clock. Jobs land on your calendar. Emergencies reach your on-call tech."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="hs_hero"
         visual={
@@ -312,13 +316,13 @@ export default function HomeServicesPage() {
       <WorksWith />
 
       <Problem
-        title="Your phone rings 168 hours a week. Your crew is on a job for most of them."
+        title="Your office covers business hours. Who answers the other 128?"
         problems={PROBLEMS}
       />
 
       <HowItWorks
         title="From the first ring to the five-star review."
-        text="Every plan answers, books, and routes. Front Desk adds the reminders and review requests that keep your schedule full."
+        text="Every plan answers and books. With the Voice Agent, urgent calls go to your on-call tech. Front Desk adds the reminders and review requests that keep your schedule full."
         steps={STEPS}
       />
 
@@ -329,7 +333,7 @@ export default function HomeServicesPage() {
         <ScenarioTabs scenarios={SCENARIOS} customerLabel="Caller" />
       </Examples>
 
-      <Agents tinted title="One Front Desk Assistant. Two agents working while you’re on the job." agents={AGENTS} />
+      <Agents tinted title="Chat on your website. Voice after hours." agents={AGENTS} />
 
       <Pricing locationPrefix="hs_" />
 

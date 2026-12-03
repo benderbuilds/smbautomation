@@ -27,7 +27,8 @@ export const PLANS = [
     price: '$397',
     features: [
       'Voice Agent or Chat Agent',
-      '24/7 answering and booking',
+      'After-hours call answering (voice)',
+      '24/7 website lead capture (chat)',
       'Urgent-call routing (voice)',
       'Text summaries after every call (voice)',
       'Keep your existing business number',
@@ -243,7 +244,7 @@ export function Problem({
       <div
         className={s.hours}
         role="img"
-        aria-label={`${hireLabel} covers 40 of the 168 hours in a week. The Front Desk Assistant covers all 168.`}
+        aria-label={`${hireLabel} answers during the 40 business hours in a week. The Voice Agent answers the other 128, after hours.`}
       >
         <div className={s.hoursRow}>
           <span className={s.hoursLabel}>{hireLabel}</span>
@@ -253,11 +254,11 @@ export function Problem({
           <span className={s.hoursValue}>40 hrs</span>
         </div>
         <div className={s.hoursRow}>
-          <span className={s.hoursLabel}>Front Desk Assistant</span>
+          <span className={s.hoursLabel}>Voice Agent, after hours</span>
           <span className={s.hoursTrack}>
-            <span className={s.hoursFillUs} style={{ width: '100%' }} />
+            <span className={s.hoursFillUs} style={{ marginLeft: `${(40 / 168) * 100}%`, width: `${(128 / 168) * 100}%` }} />
           </span>
-          <span className={s.hoursValue}>168 hrs</span>
+          <span className={s.hoursValue}>128 hrs</span>
         </div>
       </div>
 

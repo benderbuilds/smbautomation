@@ -27,7 +27,7 @@ export default function StartTrialPage({ searchParams }: { searchParams: SearchP
         <p className={m.eyebrow}>Free trial</p>
         <h1 className={s.title}>Start your 30-day free trial</h1>
         <p className={s.lede}>
-          On the onboarding call, Jesse sets up your Front Desk Assistant: the Chat Agent, the Voice
+          On the onboarding call, our team sets up your Front Desk Assistant: the Chat Agent, the Voice
           Agent, or both, depending on your plan.
         </p>
         <ol className={s.steps}>

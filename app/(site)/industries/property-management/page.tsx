@@ -32,12 +32,12 @@ const URL = 'https://smbautomation.io/industries/property-management';
 export const metadata: Metadata = {
   title: { absolute: 'Property Management Answering Service & AI Receptionist | SMB Automation' },
   description:
-    'A 24/7 property management answering service and AI receptionist. Sorts emergencies from routine requests, routes them to on-call, and books showings. Flat monthly price.',
+    'An after-hours property management answering service and AI receptionist. Sorts emergencies from routine requests, routes them to on-call, and books showings. Flat monthly price.',
   alternates: { canonical: URL },
   openGraph: {
     title: 'The property management answering service that knows what can’t wait',
     description:
-      'The Front Desk Assistant answers resident, prospect, and vendor calls 24/7, sends real emergencies to your on-call team under your rules, and books showings. One flat monthly price.',
+      'The Voice Agent answers resident, prospect, and vendor calls after your office closes, sends real emergencies to your on-call team under your rules, and books showings. One flat monthly price.',
     url: URL,
     siteName: 'SMB Automation',
     type: 'website',
@@ -76,7 +76,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer',
-    body: 'Picks up every resident, prospect, and vendor call or chat in your company name, day or night.',
+    body: 'Choose after-hours phone answering or 24/7 website chat with Answer ($397/month). Front Desk ($797/month) includes both.',
   },
   {
     icon: 'calendar',
@@ -183,17 +183,17 @@ const SCENARIOS: Scenario[] = [
     id: 'vendor',
     tab: 'Owner or vendor call',
     channel: 'Voice Agent',
-    time: '2:15 p.m.',
-    place: 'Main office line',
+    time: '7:15 a.m.',
+    place: 'Main office line, before opening',
     lines: [
       { from: 'customer', text: 'Hi, this is Mike from Precision Plumbing about an invoice for the Elm Street job.' },
-      { from: 'agent', text: 'Thanks, Mike. Invoices go to our accounting contact. Let me connect you.' },
+      { from: 'agent', text: 'Thanks, Mike. Our office opens at 8. I’ll send your invoice question to accounting so they can call you back first thing.' },
     ],
     outcome: {
       icon: 'phone',
       tone: 'info',
-      label: 'Transferred',
-      title: 'Vendor invoice · routed to accounting',
+      label: 'Sent to accounting',
+      title: 'Vendor invoice · details sent to accounting',
       text: 'Owner and vendor calls go to the people you choose, not the leasing line.',
     },
   },
@@ -203,9 +203,9 @@ const AGENTS: Agent[] = [
   {
     icon: 'phone',
     name: 'Voice Agent',
-    lead: 'Answers your office line for residents, prospects, owners, and vendors, any hour.',
+    lead: 'Answers your office line after hours for residents, prospects, owners, and vendors. Your staff keeps the day.',
     points: [
-      'Answers in your company name, 24/7',
+      'Answers after hours in your company name',
       'Collects the unit, issue, and callback number',
       'Routes emergencies to your on-call contact',
       'Texts your office a summary after every call',
@@ -227,7 +227,7 @@ const AGENTS: Agent[] = [
 ];
 
 const COMPARE: CompareRow[] = [
-  { row: 'Answers maintenance calls 24/7', voicemail: false, hire: true, us: true },
+  { row: 'Answers maintenance calls after hours', voicemail: false, hire: true, us: true },
   { row: 'Sorts emergency calls from routine requests by your rules', voicemail: false, hire: 'Depends on the script', us: 'Voice Agent' },
   { row: 'Books showings on your leasing calendar', voicemail: false, hire: 'Varies by service', us: true },
   { row: 'Answers leasing questions on your website', voicemail: false, hire: 'Varies by service', us: 'Chat Agent' },
@@ -236,6 +236,10 @@ const COMPARE: CompareRow[] = [
 ];
 
 const FAQS: Faq[] = [
+  {
+    q: 'Will customers still reach a real person during business hours?',
+    a: 'Yes. During your business hours, calls ring your team the way they do now. The Voice Agent answers after you close, on weekends and on holidays. We set your hours with you during setup.',
+  },
   {
     q: 'Is an answering service worth it for property managers?',
     a: 'If your after-hours calls go to voicemail or a manager’s cell phone, usually yes. A leak that waits until morning turns into drywall and flooring repairs, and a prospect who reaches voicemail often tours somewhere else. The question is which kind of service: one that takes messages, or one that sorts the calls and acts on them.',
@@ -279,7 +283,7 @@ export default function PropertyManagementPage() {
       <Hero
         title="Property management answering service"
         accent="that knows what can’t wait."
-        lede="The Front Desk Assistant answers resident, prospect, and vendor calls 24/7 in your company name. Real emergencies go straight to your on-call team, routine requests wait for the morning, and showings land on your leasing calendar."
+        lede="Your office answers during business hours. After you close, the Voice Agent answers resident, prospect, and vendor calls in your company name. Real emergencies go straight to your on-call team, routine requests wait for the morning, and showings land on your leasing calendar."
         points={['One flat monthly price', 'Keep your office number', 'No setup fee']}
         location="pm_hero"
         visual={
@@ -353,8 +357,9 @@ export default function PropertyManagementPage() {
         <h3>When a staffed service is the better fit</h3>
         <p>
           If your owners or residents expect a live person on every call, a staffed answering service is
-          the right choice. If what you need is every call answered, emergencies routed, and showings
-          booked for a predictable price, an AI receptionist covers more for less.
+          the right choice. If your staff covers the day and what you need is every after-hours call answered,
+          emergencies routed, and showings booked for a predictable price, an AI receptionist covers
+          more for less.
         </p>
 
         <h3>Questions to ask any service</h3>

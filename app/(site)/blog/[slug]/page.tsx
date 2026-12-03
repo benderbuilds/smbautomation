@@ -107,7 +107,7 @@ export default function BlogPostPage({ params }: PageProps) {
       <Closing
         location="blog_closing"
         title="Stop losing the calls you already earned."
-        text={`The Front Desk Assistant answers your calls and website chats 24/7 and books the job. ${TRIAL_START_COPY}`}
+        text={`The Voice Agent answers your calls after hours and the Chat Agent books website leads 24/7. ${TRIAL_START_COPY}`}
       />
     </>
   );

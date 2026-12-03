@@ -11,11 +11,11 @@ import s from './BlogCta.module.css';
 const COPY = {
   workflow: {
     title: 'Want this running without anyone remembering to do it?',
-    body: 'The Front Desk Assistant answers your calls and website chats 24/7, books the job on your calendar, and handles the follow-up: reminders, missed-call text-back, and review requests.',
+    body: 'The Chat Agent books website leads 24/7 and the Voice Agent answers your calls after hours. Jobs land on your calendar, and the follow-up runs itself: reminders, missed-call text-back, and review requests.',
   },
   broad: {
-    title: 'Answer every call. Book more of the work you already earn.',
-    body: 'The Front Desk Assistant is a Voice Agent and Chat Agent that answer your phone and website 24/7, book appointments on your calendar, and send urgent calls to you.',
+    title: 'Answer after-hours calls. Book more of the work you already earn.',
+    body: 'The Front Desk Assistant is a Chat Agent that captures website leads 24/7 and a Voice Agent that answers your phone after hours. Both book on your calendar, and urgent calls go to you.',
   },
 } as const;
 

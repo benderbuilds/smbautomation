@@ -61,8 +61,8 @@ const HERO_CALL = [
 const PROBLEMS: Card[] = [
   {
     icon: 'phone',
-    title: 'The phone rings while you’re working',
-    body: 'You can stop the job to answer, or let it ring. Either way, someone loses.',
+    title: 'The phone rings after you close',
+    body: 'Callers don’t stop at 5. After hours, every call goes to voicemail or to your personal cell.',
   },
   {
     icon: 'voicemail',
@@ -108,7 +108,7 @@ const SCENARIOS: Scenario[] = [
     id: 'new-customer',
     tab: 'New customer booking',
     channel: 'Voice Agent',
-    time: '12:20 p.m.',
+    time: '8:20 p.m.',
     place: 'Fresh Start Carpet Care',
     lines: [
       { from: 'customer', text: 'Hi, can I get my carpets cleaned this week? It’s a three-bedroom.' },
@@ -128,7 +128,7 @@ const SCENARIOS: Scenario[] = [
     id: 'existing-customer',
     tab: 'Existing customer question',
     channel: 'Voice Agent',
-    time: '5:50 p.m.',
+    time: '7:50 p.m.',
     place: 'Main line',
     lines: [
       { from: 'customer', text: 'You cleaned our carpets last month. Is it safe to use a spot cleaner on them?' },
@@ -148,7 +148,7 @@ const SCENARIOS: Scenario[] = [
     id: 'transfer',
     tab: 'Needs a person',
     channel: 'Voice Agent',
-    time: '2:35 p.m.',
+    time: 'Saturday, 10:35 a.m.',
     place: 'Main line',
     lines: [
       { from: 'customer', text: 'I want to talk to the owner about a quote for our whole office building.' },
@@ -170,7 +170,7 @@ const AGENTS: Agent[] = [
     name: 'Voice Agent',
     lead: 'AI phone answering on the number your customers already call.',
     points: [
-      'Answers in your business name, 24/7',
+      'Answers after hours in your business name',
       'Books appointments on your calendar',
       'Routes calls that need a person to your team',
       'Texts you a summary after every call',
@@ -192,7 +192,7 @@ const AGENTS: Agent[] = [
 ];
 
 const COMPARE: CompareRow[] = [
-  { row: 'Answers every call, day or night', voicemail: false, hire: false, us: true },
+  { row: 'Answers nights, weekends and holidays', voicemail: false, hire: false, us: true },
   { row: 'Keeps your existing number', voicemail: true, hire: true, us: true },
   { row: 'Books appointments during the call', voicemail: false, hire: true, us: true },
   { row: 'Transfers calls that need a person', voicemail: false, hire: true, us: true },
@@ -201,6 +201,10 @@ const COMPARE: CompareRow[] = [
 ];
 
 const FAQS: Faq[] = [
+  {
+    q: 'Will customers still reach a real person during business hours?',
+    a: 'Yes. During your business hours, calls ring your team the way they do now. The Voice Agent answers after you close, on weekends and on holidays. We set your hours with you during setup.',
+  },
   {
     q: 'How does AI phone answering work?',
     a: `You forward your business line to the Voice Agent. It answers in your business name, works out what the caller needs, answers questions from the information you give it, books appointments on your calendar, and passes calls that need a person to your team. You get a text summary after every call. ${TRANSFER_NOTE}`,
@@ -232,7 +236,7 @@ export default function AiPhoneAnsweringPage() {
       <Hero
         title="AI phone answering"
         accent="on the number you already have."
-        lede="The Voice Agent answers your business calls 24/7, books appointments on your calendar, and passes calls that need a person to your team. Keep your number. Most clients go live within 48 hours."
+        lede="Your team takes calls during business hours. After you close, the Voice Agent answers your business line, books appointments on your calendar, and passes calls that need a person to your on-call contact. Keep your number. Most clients go live within 48 hours."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="pa_hero"
         visual={
@@ -240,7 +244,7 @@ export default function AiPhoneAnsweringPage() {
             <CallCard
               channel="Voice Agent"
               name="Fresh Start Carpet Care"
-              meta="Voice Agent · 12:20 p.m."
+              meta="Voice Agent · 8:20 p.m."
               lines={HERO_CALL}
               customerLabel="Caller"
               label="Example AI phone answering call"
@@ -330,12 +334,11 @@ export default function AiPhoneAnsweringPage() {
           would from a great front desk person, without paying for one to sit by the phone all day.
         </p>
 
-        <h3>During business hours, too</h3>
+        <h3>Business hours stay with your team</h3>
         <p>
-          Plenty of missed calls happen while the office is open: during lunch, while you’re with a
-          customer, or while you’re already on another call. If your phone system supports it, we can
-          set up forwarding so the Voice Agent answers the calls your team doesn’t pick up. We confirm
-          what your line supports during onboarding.
+          During business hours, calls ring your team the way they do now. Calls go to the Voice Agent
+          after you close, on weekends, and on holidays. We set your hours and confirm what your phone
+          line supports during onboarding.
         </p>
 
         <h3>Hear it for yourself</h3>
@@ -364,7 +367,7 @@ export default function AiPhoneAnsweringPage() {
 
       <Pricing locationPrefix="pa_" />
 
-      <Compare title="Every call answered, on the number you already have." rows={COMPARE} />
+      <Compare title="After-hours calls answered, on the number you already have." rows={COMPARE} />
 
       <Team location="pa_team" />
 

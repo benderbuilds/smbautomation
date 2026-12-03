@@ -57,6 +57,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('[contact] Error:', err);
-    return NextResponse.json({ error: 'Something went wrong. Try again, or email jesse@smbautomation.io.' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again, or email hello@smbautomation.io.' }, { status: 500 });
   }
 }

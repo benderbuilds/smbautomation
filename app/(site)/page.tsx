@@ -26,12 +26,12 @@ import s from '@/components/Site.module.css';
 export const metadata: Metadata = {
   title: { absolute: 'AI Phone Answering and Website Chat for Small Businesses | SMB Automation' },
   description:
-    'The Front Desk Assistant turns website visitors into booked jobs and answers every call. A Chat Agent and Voice Agent built for your business. Plans from $397/month. 30-day free trial, no credit card required.',
+    'An after-hours answering service and website chat for small businesses. The Voice Agent answers when you close, the Chat Agent books website leads 24/7, and your team keeps the phones during business hours. Plans from $397/month. 30-day free trial, no credit card required.',
   alternates: { canonical: 'https://smbautomation.io' },
   openGraph: {
-    title: 'Every call answered. Every job booked. | SMB Automation',
+    title: 'After-hours calls answered. Website leads booked. | SMB Automation',
     description:
-      'AI phone answering and website chat that turns your existing calls and traffic into booked customers. 30-day free trial, no setup fee.',
+      'An AI Voice Agent for after-hours calls and a Chat Agent that books website leads around the clock. Your team still answers during business hours. 30-day free trial, no setup fee.',
     url: 'https://smbautomation.io',
     siteName: 'SMB Automation',
     type: 'website',
@@ -61,13 +61,13 @@ const PROBLEMS: Card[] = [
   },
   {
     icon: 'user',
-    title: 'A hire only covers 40 hours',
-    body: 'A full-time receptionist covers 40 hours a week. Your phone rings for the other 128.',
+    title: 'Your team covers 40 hours',
+    body: 'Your office answers during business hours. Calls keep coming the other 128 hours a week.',
   },
 ];
 
 const STEPS: Step[] = [
-  { icon: 'phone', plan: 'All plans', title: 'Answer', body: 'Picks up every call or website chat in your business name, day or night.' },
+  { icon: 'phone', plan: 'All plans', title: 'Answer', body: 'Choose after-hours phone answering or 24/7 website chat with Answer ($397/month). Front Desk ($797/month) includes both.' },
   { icon: 'calendar', plan: 'All plans', title: 'Book', body: 'Collects the job details and books an open time on your calendar.' },
   { icon: 'bell', plan: 'Front Desk', title: 'Remind', body: 'Texts customers before their appointment so fewer people forget.' },
   { icon: 'star', plan: 'Front Desk', title: 'Ask for a review', body: 'Invites customers to leave an honest Google review after the job.' },
@@ -77,9 +77,9 @@ const AGENTS: Agent[] = [
   {
     icon: 'phone',
     name: 'Voice Agent',
-    lead: 'Answers your business line like a trained front desk who never takes a day off.',
+    lead: 'Your after-hours answering service. Your team takes calls during business hours, and the Voice Agent answers once you close.',
     points: [
-      'Answers in your business name, 24/7',
+      'Answers nights, weekends and holidays in your business name',
       'Books the job on your calendar',
       'Routes urgent calls straight to you',
       'Texts you a summary after every call',
@@ -89,9 +89,9 @@ const AGENTS: Agent[] = [
   {
     icon: 'chat',
     name: 'Chat Agent',
-    lead: 'Turns the visitors already on your website into booked appointments.',
+    lead: 'Captures leads on your website automatically and books them, day or night.',
     points: [
-      'Answers visitor questions instantly',
+      'Answers visitor questions instantly, 24/7',
       'Asks for the details your team needs',
       'Offers open times and books one',
       'Adds the booking to your calendar',
@@ -101,10 +101,10 @@ const AGENTS: Agent[] = [
 ];
 
 const COMPARE: CompareRow[] = [
-  { row: 'Answers nights and weekends', voicemail: false, hire: false, us: true },
+  { row: 'Answers calls nights and weekends', voicemail: false, hire: false, us: 'Voice Agent' },
+  { row: 'Captures website leads 24/7', voicemail: false, hire: false, us: 'Chat Agent' },
   { row: 'Books the job on your calendar', voicemail: false, hire: true, us: true },
   { row: 'Texts you a summary of each call', voicemail: false, hire: 'Sometimes', us: true },
-  { row: 'Answers website visitors too', voicemail: false, hire: 'Sometimes', us: 'Chat Agent' },
   { row: 'Monthly cost', voicemail: 'Free', hire: 'Salary, taxes, and benefits', us: 'From $397' },
 ];
 
@@ -112,6 +112,10 @@ const FAQS: Faq[] = [
   {
     q: 'How does the free trial work?',
     a: `${TRIAL_START_COPY} No credit card required to start. Monthly billing begins after the 30 days unless you cancel.`,
+  },
+  {
+    q: 'Will customers still reach a real person during business hours?',
+    a: 'Yes. During your business hours, calls ring your team the way they do now. The Voice Agent answers after you close, on weekends and on holidays. We set your hours with you during setup.',
   },
   {
     q: 'Can I keep my current business phone number?',
@@ -155,9 +159,9 @@ export default function HomePage() {
       <JsonLd data={faqSchema(FAQS)} />
 
       <Hero
-        title="Every call answered."
-        accent="Every job booked."
-        lede="Turn website visitors into booked jobs, and never miss a call with our Front Desk Assistant. Built for you."
+        title="After-hours calls answered."
+        accent="Website leads booked."
+        lede="Your team answers during business hours. After you close, the Voice Agent answers in your business name and books the job. The Chat Agent captures and books website visitors around the clock."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="home_hero"
         visual={
@@ -197,20 +201,20 @@ export default function HomePage() {
 
       <WorksWith />
 
-      <Problem title="Your phone rings 168 hours a week. Who answers when you’re on a job?" problems={PROBLEMS} />
+      <Problem title="Your team covers business hours. Who answers the other 128?" hireLabel="Your team" problems={PROBLEMS} />
 
       <HowItWorks
         anchors
         title="From the first ring to the five-star review."
-        text="Every plan answers and books. Front Desk adds the follow-up that brings customers back."
+        text="Every plan answers and books while you’re closed. Front Desk adds the follow-up that brings customers back."
         steps={STEPS}
       />
 
-      <Agents title="One Front Desk Assistant. Two agents working for you." agents={AGENTS} />
+      <Agents title="Chat on your website. Voice after hours." agents={AGENTS} />
 
       <Pricing anchors />
 
-      <Compare title="More coverage than a hire. More than voicemail ever will." rows={COMPARE} />
+      <Compare title="Covers the hours your team can’t." rows={COMPARE} />
 
       <Team location="home_team" />
 

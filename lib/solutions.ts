@@ -7,29 +7,29 @@ export const SOLUTIONS: Solution[] = [
   {
     href: '/after-hours-answering-service',
     label: 'After-Hours Answering',
-    title: 'After-Hours Answering Service, 24/7 | SMB Automation',
+    title: 'AI After-Hours Answering Service | SMB Automation',
     description:
-      'An after-hours answering service that picks up nights, weekends, and holidays, books jobs on your calendar, and sends emergencies to your on-call team.',
+      'An AI after-hours answering service for nights, weekends, and holidays. Books jobs on your calendar and sends emergencies to on-call. Your staff keeps the day.',
   },
   {
     href: '/ai-receptionist-for-small-business',
     label: 'AI Receptionist',
     title: 'AI Receptionist for Small Business | SMB Automation',
     description:
-      'An AI receptionist for small business that answers calls and website chats 24/7, books appointments, and hands off to your team. 30-day free trial.',
+      'An AI receptionist for small business: a Voice Agent for after-hours calls and a Chat Agent that books website leads 24/7. Your team keeps the day. Free trial.',
   },
   {
     href: '/ai-answering-service',
     label: 'AI Answering Service',
     title: 'AI Answering Service for Small Business | SMB Automation',
     description:
-      'An AI answering service for small business on a flat monthly plan instead of per-minute billing. Answers calls 24/7 and books jobs. No credit card required.',
+      'An AI answering service on a flat monthly plan instead of per-minute billing. Answers your calls after hours and books jobs. No credit card required to start.',
   },
   {
     href: '/ai-phone-answering',
     label: 'AI Phone Answering',
     title: 'AI Phone Answering on Your Business Number | SMB Automation',
     description:
-      'AI phone answering on your existing business number. Answers every call, books appointments, and transfers to a person when needed. Most go live in 48 hours.',
+      'AI phone answering for after-hours calls on your existing business number. Books appointments and sends urgent calls to your team. Most go live in 48 hours.',
   },
 ];

@@ -65,7 +65,7 @@ export default function ContactForm() {
           <p className={s.successBody}>
             We will look at what you sent and reply within one business day with where we think the
             biggest opportunities are. If something else comes to mind before then, email{' '}
-            <a href="mailto:jesse@smbautomation.io">jesse@smbautomation.io</a>.
+            <a href="mailto:hello@smbautomation.io">hello@smbautomation.io</a>.
           </p>
         </div>
       </div>
