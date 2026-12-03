@@ -60,3 +60,26 @@ describe('keyword landing page copy', () => {
     });
   }
 });
+
+/* The roofer paid-traffic page (app/(landing)/roofers) makes the same product
+   claims as the keyword pages, so it gets the same guard. */
+describe('roofer landing page copy', () => {
+  const src = fs.readFileSync(path.join(root, 'app/(landing)/roofers/page.tsx'), 'utf8');
+
+  it('avoids unsupported claims', () => {
+    for (const re of BANNED) expect(src, `/roofers ${re}`).not.toMatch(re);
+  });
+
+  it('uses the shared trial disclosure and transfer note', () => {
+    expect(src).toMatch(/TRIAL_FAQ\b/);
+    if (/transfer/i.test(src)) expect(src).toMatch(/TRANSFER_NOTE/);
+  });
+
+  it('labels voice-only steps', () => {
+    expect(src).not.toMatch(/plan: 'All plans',\s+title: '(Route|Summarize|Book or route)/);
+  });
+
+  it('stays out of search', () => {
+    expect(src).toMatch(/index: false/);
+  });
+});

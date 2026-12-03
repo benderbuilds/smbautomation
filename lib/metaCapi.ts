@@ -1,5 +1,4 @@
 import { createHash } from 'crypto';
-import { normalizePhone } from './rooferAudit';
 
 /**
  * Server-side Meta Conversions API. No-ops without META_CAPI_TOKEN and
@@ -76,4 +75,10 @@ export async function sendCapiEvent(name: string, data: CapiData = {}): Promise<
   } catch (err) {
     console.error(`[meta-capi] event ${name} errored:`, err);
   }
+}
+
+/** US numbers to Meta's E.164-without-plus format: 10 digits get the leading 1. */
+export function normalizePhone(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  return digits.length === 10 ? `1${digits}` : digits;
 }
