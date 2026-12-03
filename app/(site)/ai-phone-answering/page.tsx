@@ -170,7 +170,7 @@ const AGENTS: Agent[] = [
     name: 'Voice Agent',
     lead: 'AI phone answering on the number your customers already call.',
     points: [
-      'Answers in your business name, 24/7',
+      'Answers after hours in your business name',
       'Books appointments on your calendar',
       'Routes calls that need a person to your team',
       'Texts you a summary after every call',
@@ -192,7 +192,7 @@ const AGENTS: Agent[] = [
 ];
 
 const COMPARE: CompareRow[] = [
-  { row: 'Answers every call, day or night', voicemail: false, hire: false, us: true },
+  { row: 'Answers nights, weekends and holidays', voicemail: false, hire: false, us: true },
   { row: 'Keeps your existing number', voicemail: true, hire: true, us: true },
   { row: 'Books appointments during the call', voicemail: false, hire: true, us: true },
   { row: 'Transfers calls that need a person', voicemail: false, hire: true, us: true },
@@ -201,6 +201,10 @@ const COMPARE: CompareRow[] = [
 ];
 
 const FAQS: Faq[] = [
+  {
+    q: 'Will customers still reach a real person during business hours?',
+    a: 'Yes. During your business hours, calls ring your team the way they do now. The Voice Agent answers after you close, on weekends and on holidays. We set your hours with you during setup.',
+  },
   {
     q: 'How does AI phone answering work?',
     a: `You forward your business line to the Voice Agent. It answers in your business name, works out what the caller needs, answers questions from the information you give it, books appointments on your calendar, and passes calls that need a person to your team. You get a text summary after every call. ${TRANSFER_NOTE}`,
@@ -232,7 +236,7 @@ export default function AiPhoneAnsweringPage() {
       <Hero
         title="AI phone answering"
         accent="on the number you already have."
-        lede="The Voice Agent answers your business calls 24/7, books appointments on your calendar, and passes calls that need a person to your team. Keep your number. Most clients go live within 48 hours."
+        lede="Your team takes calls during business hours. After you close, the Voice Agent answers your business line, books appointments on your calendar, and passes calls that need a person to your on-call contact. Keep your number. Most clients go live within 48 hours."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="pa_hero"
         visual={
@@ -364,7 +368,7 @@ export default function AiPhoneAnsweringPage() {
 
       <Pricing locationPrefix="pa_" />
 
-      <Compare title="Every call answered, on the number you already have." rows={COMPARE} />
+      <Compare title="After-hours calls answered, on the number you already have." rows={COMPARE} />
 
       <Team location="pa_team" />
 

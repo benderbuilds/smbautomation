@@ -171,7 +171,7 @@ const AGENTS: Agent[] = [
     name: 'Voice Agent',
     lead: 'Answers your business line after you close, every night of the year.',
     points: [
-      'Answers in your business name, 24/7',
+      'Answers nights, weekends and holidays in your business name',
       'Routes emergencies to your on-call person',
       'Books routine calls on your calendar',
       'Texts you a summary after every call',
@@ -207,7 +207,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can it answer only after hours and leave daytime calls to us?',
-    a: 'Yes. You choose when it answers. Many businesses start with nights and weekends, then add overflow during the day for calls the office can’t get to.',
+    a: 'Yes, and that’s how we set it up. During business hours, calls ring your team the way they do now. After you close, the Voice Agent answers. We set your hours with you during setup.',
   },
   {
     q: 'Who decides what counts as an emergency?',
@@ -232,7 +232,7 @@ export default function AfterHoursAnsweringServicePage() {
       <Hero
         title="After-hours answering service"
         accent="that books the job."
-        lede="The Front Desk Assistant answers your calls and website chats on nights, weekends, and holidays (both on the Front Desk plan, either one on Answer). Urgent calls reach your on-call person. Everything else lands on your calendar for the morning."
+        lede="Your team answers during business hours. After you close, the Voice Agent answers on nights, weekends, and holidays, and the Chat Agent books website visitors around the clock (both on the Front Desk plan, either one on Answer). Urgent calls reach your on-call person. Everything else lands on your calendar for the morning."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="ah_hero"
         visual={

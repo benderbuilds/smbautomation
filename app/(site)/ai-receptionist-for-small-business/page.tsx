@@ -79,7 +79,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Greet',
-    body: 'Answers your calls or website chats in your business name, 24/7.',
+    body: 'Answers your website chats 24/7 and your calls after hours, in your business name.',
   },
   {
     icon: 'calendar',
@@ -105,9 +105,9 @@ const AGENTS: Agent[] = [
   {
     icon: 'phone',
     name: 'Voice Agent',
-    lead: 'The receptionist on your phone line, answering every call in your business name.',
+    lead: 'Your after-hours receptionist. Your team answers during the day, and the Voice Agent picks up once you close.',
     points: [
-      'Answers calls 24/7 in your business name',
+      'Answers calls after hours in your business name',
       'Books appointments on your calendar',
       'Routes urgent calls to you or your team',
       'Texts you a summary after every call',
@@ -139,6 +139,10 @@ const COMPARE: CompareRow[] = [
 
 const FAQS: Faq[] = [
   {
+    q: 'Will customers still reach a real person during business hours?',
+    a: 'Yes. During your business hours, calls ring your team the way they do now. The Voice Agent answers after you close, on weekends and on holidays. We set your hours with you during setup.',
+  },
+  {
     q: 'What is an AI receptionist?',
     a: 'An AI receptionist answers your business calls and website chats, answers common questions from the information you give it, books appointments on your calendar, and hands off anything that needs a person. The Front Desk Assistant does this with a Voice Agent for calls and a Chat Agent for your website.',
   },
@@ -168,8 +172,8 @@ export default function AiReceptionistPage() {
 
       <Hero
         title="AI receptionist for small business"
-        accent="that answers every call."
-        lede="The Front Desk Assistant answers your calls and website chats 24/7 (both on the Front Desk plan, either one on Answer), books appointments on your calendar, and hands off to your team when a person is needed."
+        accent="for the hours you’re closed."
+        lede="The Chat Agent captures website leads 24/7, and the Voice Agent answers your calls after hours (both on the Front Desk plan, either one on Answer). Both book appointments on your calendar. During business hours, customers still reach your team."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="ar_hero"
         visual={
@@ -305,12 +309,12 @@ export default function AiReceptionistPage() {
       </Guide>
 
       <HowItWorks
-        title="Everything a front desk does, around the clock."
+        title="Everything a front desk does, after you close."
         text="Every plan answers and books. Front Desk includes both agents, plus reminders, missed-call text-back, and review requests."
         steps={STEPS}
       />
 
-      <Agents tinted title="One Front Desk Assistant. Two receptionists that never clock out." agents={AGENTS} />
+      <Agents tinted title="Chat on your website. Voice after hours." agents={AGENTS} />
 
       <Pricing locationPrefix="ar_" />
 

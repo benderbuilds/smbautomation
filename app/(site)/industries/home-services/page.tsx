@@ -30,7 +30,7 @@ const URL = 'https://smbautomation.io/industries/home-services';
 export const metadata: Metadata = {
   title: { absolute: 'AI Receptionist for Home Services | SMB Automation' },
   description:
-    'The Front Desk Assistant answers calls and website chats for HVAC, plumbing, and electrical companies 24/7, books jobs on your calendar, and sends emergencies to your on-call tech. 30-day free trial.',
+    'An after-hours answering service and website chat for HVAC, plumbing, and electrical companies. Books jobs on your calendar and sends emergencies to your on-call tech. 30-day free trial.',
   alternates: { canonical: URL },
   openGraph: {
     title: 'The furnace quit at 2 AM. We picked up. | SMB Automation',
@@ -74,7 +74,7 @@ const STEPS: Step[] = [
     icon: 'phone',
     plan: 'All plans',
     title: 'Answer',
-    body: 'Picks up every call and website chat in your company name, including nights, weekends, and busy season.',
+    body: 'Answers your calls after hours and website chats any time, in your company name, including nights, weekends, and holidays.',
   },
   {
     icon: 'calendar',
@@ -205,7 +205,7 @@ const AGENTS: Agent[] = [
     name: 'Voice Agent',
     lead: 'Answers your business line while your crew is under a sink, in an attic, or off the clock.',
     points: [
-      'Answers in your company name, 24/7',
+      'Answers after hours in your company name',
       'Books service calls and estimates on your calendar',
       'Routes emergencies to your on-call tech',
       'Texts you a summary after every call',
@@ -235,6 +235,10 @@ const COMPARE: CompareRow[] = [
 ];
 
 const FAQS: Faq[] = [
+  {
+    q: 'Will customers still reach a real person during business hours?',
+    a: 'Yes. During your business hours, calls ring your team the way they do now. The Voice Agent answers after you close, on weekends and on holidays. We set your hours with you during setup.',
+  },
   {
     q: 'Does this replace our dispatcher or office manager?',
     a: 'No. The Front Desk Assistant takes the calls and chats your team can’t get to, books the simple ones, and hands off anything that needs a person. Your office stops chasing missed calls and spends that time on the work only they can do.',
@@ -269,7 +273,7 @@ export default function HomeServicesPage() {
       <Hero
         title={<>The furnace quit at 2&nbsp;AM.</>}
         accent="We picked up."
-        lede="The Front Desk Assistant answers calls and website chats for HVAC, plumbing, and electrical companies 24/7. Jobs land on your calendar. Emergencies reach your on-call tech."
+        lede="Your office answers during business hours. After you close, the Voice Agent answers for your HVAC, plumbing, or electrical company, and the Chat Agent books website leads around the clock. Jobs land on your calendar. Emergencies reach your on-call tech."
         points={['No setup fee', 'Keep your business number', 'Month to month']}
         location="hs_hero"
         visual={
@@ -312,7 +316,7 @@ export default function HomeServicesPage() {
       <WorksWith />
 
       <Problem
-        title="Your phone rings 168 hours a week. Your crew is on a job for most of them."
+        title="Your office covers business hours. Who answers the other 128?"
         problems={PROBLEMS}
       />
 
