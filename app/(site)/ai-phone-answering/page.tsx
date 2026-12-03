@@ -244,7 +244,7 @@ export default function AiPhoneAnsweringPage() {
             <CallCard
               channel="Voice Agent"
               name="Fresh Start Carpet Care"
-              meta="Voice Agent · 12:20 p.m."
+              meta="Voice Agent · 8:20 p.m."
               lines={HERO_CALL}
               customerLabel="Caller"
               label="Example AI phone answering call"

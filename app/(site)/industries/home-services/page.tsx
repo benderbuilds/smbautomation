@@ -80,7 +80,7 @@ const STEPS: Step[] = [
     icon: 'calendar',
     plan: 'All plans',
     title: 'Book and route',
-    body: 'Books service calls and estimates on your calendar and sends true emergencies to your on-call tech.',
+    body: 'Both agents book service calls and estimates. With the Voice Agent, urgent calls go to your on-call tech.',
   },
   {
     icon: 'bell',
@@ -322,7 +322,7 @@ export default function HomeServicesPage() {
 
       <HowItWorks
         title="From the first ring to the five-star review."
-        text="Every plan answers, books, and routes. Front Desk adds the reminders and review requests that keep your schedule full."
+        text="Every plan answers and books. With the Voice Agent, urgent calls go to your on-call tech. Front Desk adds the reminders and review requests that keep your schedule full."
         steps={STEPS}
       />
 

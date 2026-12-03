@@ -179,7 +179,7 @@ export default function AiReceptionistPage() {
             <CallCard
               channel="Voice Agent"
               name="Main Street Auto"
-              meta="Voice Agent · 11:40 a.m."
+              meta="Voice Agent · 7:40 p.m., after close"
               lines={HERO_CALL}
               customerLabel="Caller"
               label="Example AI receptionist call"
