@@ -152,9 +152,18 @@ const offerSchema = {
   ],
 };
 
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'SMB Automation',
+  url: 'https://smbautomation.io',
+  description: 'AI phone answering and website chat for small businesses. The Voice Agent answers after-hours calls, the Chat Agent books website leads 24/7.',
+};
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={orgSchema} />
       <JsonLd data={offerSchema} />
       <JsonLd data={faqSchema(FAQS)} />
 
