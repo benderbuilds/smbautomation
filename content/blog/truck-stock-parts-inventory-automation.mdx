@@ -1,0 +1,109 @@
+---
+title: "Your Technicians Keep Driving Back for Parts: How to Automate Truck Stock and Reorders"
+seoTitle: "Automate Truck Stock and Parts Reordering"
+date: "2026-12-21"
+tag: "Local Services"
+excerpt: "A missing part turns one job into two truck rolls at $200-$300 each. Here's how to automate truck stock so your techs fix it on the first visit."
+slug: "truck-stock-parts-inventory-automation"
+---
+
+**An incomplete first visit generates an average of 1.6 follow-up visits, and each one costs roughly $200 to $300 per truck roll** (PTC/ServiceMax estimate, vendor-reported). Run that across a 6-truck shop where each truck has one parts-related return trip per week and you are burning **$62,400 to $93,600 a year** (estimated: 6 trucks x 52 weeks x $200-$300) on trips that produce no new revenue.
+
+The cause is rarely a lack of effort. It is a stock room and a set of trucks that nobody is counting. A tech uses the last 3/4" fitting on Tuesday, nobody logs it, and on Thursday that same tech stands in a customer's basement with the wrong part in the van.
+
+Benchmarks for first-time fix rate cluster around **70 to 80%**. Aquant's 2025 field service benchmark puts the median at 75%, top performers at 86%, and the bottom 20% at 53%. Most of these figures come from software vendors, so treat them as directional. The gap between 75% and 86% is still the gap between a shop that stays busy and a shop that stays profitable.
+
+This post breaks down where truck stock leaks money, how to build an automated system that keeps every van loaded with the right parts, and what to measure so you know it is working.
+
+## What a Missing Part Actually Costs You
+
+The truck roll is only the first line of the bill. A parts-related return trip stacks up four costs at once:
+
+- **Drive time and fuel.** Two trips instead of one, at $200 to $300 each when you load in the tech's wage, vehicle cost, and fuel.
+- **Lost capacity.** The slot your tech spends driving to the supply house is a slot you cannot sell. In peak season, when a good tech can complete 4 to 6 calls a day, one lost call is **$300 to $900 in revenue** that does not happen.
+- **Customer damage.** A customer who waits a second day for a fix is far less likely to leave a five-star review, approve a replacement quote, or sign a maintenance plan.
+- **Schedule collapse.** One return trip pushes every afternoon appointment back. Your dispatcher spends the rest of the day apologizing by phone instead of booking new work.
+
+Aberdeen research found that more than **50% of field service visits ultimately require a part**. If half your calls depend on a part, parts availability is not a back-office detail. It is the thing that decides whether your jobs close on the first visit.
+
+**What this looks like in practice:** An HVAC shop with five trucks tracks its return trips for a month and finds 31 second visits. Twenty-two were caused by a part that was not on the truck: a capacitor, a contactor, a flame sensor. At $250 per trip, that is **$5,500 in one month** spent on trips that a $40 part on the right shelf would have prevented.
+
+## Why Manual Truck Stocking Fails
+
+Most shops run truck stock on one of three systems: the tech's memory, a laminated checklist, or a weekly "go look at what you need" trip to the shop. All three fail for the same reasons.
+
+**Usage never gets recorded.** When a tech pulls a part from the truck and does not log it to the job, the system still believes it is on the shelf. The shortage only shows up when the next job needs it. This same gap hides job costs too. As we covered in [automated job costing](/blog/job-costing-automation-contractors), untracked parts consumption runs **3 to 7% of job revenue** for trade contractors.
+
+**Restocking depends on who remembers.** The tech who is good at paperwork keeps a full truck. The tech who is not runs short, and you only learn about it when a customer is waiting.
+
+**Every truck gets the same stock.** A truck that works older homes needs different fittings than a truck that works new construction. A flat stocking list over-stocks parts that never move and under-stocks the ones that run out weekly. That ties up cash in dead inventory while you still make the supply house run.
+
+**Seasons change and the list does not.** HVAC demand shifts hard between cooling and heating. One source suggests raising AC part reorder points **40 to 60%** from March through September and shifting heating components up from October through March. A static list cannot do that on its own.
+
+## The Automated Truck Stock System
+
+The goal is simple: every truck starts every day with the parts it is most likely to need, and the shop reorders before anything runs out. Here is the workflow, step by step.
+
+1. **Set a par level for every part on every truck.** A par level is the quantity a truck should carry. Pull 6 to 12 months of parts usage from your job software, group it by truck and by part, and set a minimum (reorder trigger) and maximum (restock target) for each item. A common starting rule is a max of two weeks of average usage for fast-moving items, and one or two on hand for slow-moving, high-failure parts.
+2. **Make parts logging part of closing the job.** The tech cannot mark a job complete until parts used are selected from a list. Scanning a barcode or tapping from a short list on a phone takes seconds. This is the single step that makes everything else accurate.
+3. **Let the system subtract usage automatically.** Every part logged to a job reduces that truck's on-hand count in real time. No spreadsheet, no end-of-week count.
+4. **Trigger a restock list when a part hits its minimum.** The moment a truck drops below its minimum, the system adds the part to that truck's restock list and, if the shop warehouse is also low, adds it to a purchase order.
+5. **Send the tech a short restock message the night before.** A text such as "Truck 4 restock: 2 capacitors (45/5 MFD), 1 contactor, 3 flame sensors. Ready at the shop by 7:00 AM" tells the tech exactly what to grab. The warehouse lead pulls the parts overnight or first thing, so trucks roll out loaded.
+6. **Draft the purchase order automatically.** When shop stock falls below its own minimum, the system builds a draft order to your preferred supplier. You or your office manager reviews and approves it with one tap. Approval stays human. The counting and drafting does not.
+7. **Run a weekly exception report.** Every Monday, you receive a one-page summary: parts that stocked out, trucks that ran short, and parts that have not moved in 90 days. This is how you trim dead stock and catch usage patterns early.
+
+**What this looks like in practice:** A plumbing shop sets par levels using the rule "max equals two times average weekly usage." After one month of logging, the system flags that three trucks ran out of 1/2" PEX fittings twice each, while a fourth truck carried 40 of them it never touched. The shop moves the fittings, adjusts par levels, and the weekly return trips caused by that part drop to zero.
+
+## Connect It to Dispatch and Customer Messaging
+
+Truck stock gets more valuable when it talks to the rest of your operation.
+
+**Parts-aware dispatch.** When a call comes in for a specific failure, such as "AC not cooling" or "no hot water," the system checks which trucks carry the most likely parts and sends the closest qualified match. This builds on [AI dispatch and route optimization](/blog/ai-dispatch-route-optimization-field-service), where truck inventory is one of the variables the routing engine weighs.
+
+**Seasonal par adjustments.** Schedule your par-level changes ahead of the season instead of reacting to it. In February, the system raises cooling parts. In September, it raises heating parts. Pair this with your [seasonal surge plan](/blog/hvac-automation-seasonal-surge) so your trucks and your marketing peak at the same time.
+
+**Honest customer updates.** When a part truly is not on the truck, the customer should hear it from you in the next 60 seconds, not after the tech leaves. An automated text such as "We need one specific part to finish your repair. It's being delivered to your technician and we expect to be back by 2:30 PM today" turns a bad moment into a managed one. It also protects the review you would otherwise lose, which your [automated review requests](/blog/automated-google-review-machine) depend on.
+
+**Equipment replacement prompts.** Parts logs reveal which customers keep buying repairs on aging systems. Feed that data into your [equipment age replacement workflow](/blog/equipment-age-replacement-automation) and your techs show up with a replacement quote, not another Band-Aid.
+
+## Choosing Tools and Avoiding Common Failures
+
+You do not need to buy new software in every case. What you need is the right set of features, confirmed in writing before you commit.
+
+**What to confirm in your field service platform:**
+
+- Does it track on-hand quantity **per truck**, or only per warehouse?
+- Can you set a minimum and maximum per part per location?
+- Does it send low-stock alerts automatically, or only show a report?
+- Can it draft purchase orders from low-stock items?
+
+Platforms differ widely here. ServiceTitan has the most developed truck stock tools, though vendor reviews disagree on whether automatic reorder triggers are native, so ask for that behavior in writing. Housecall Pro is lighter on truck inventory and typically relies on an add-on integration for truck and warehouse stock. Webhooks, which a custom reorder workflow needs, sit on higher plan tiers there. Pricing changes often, so confirm current plans directly.
+
+When the platform cannot do it all, a light automation layer fills the gap. It watches job completions, updates a parts sheet, and sends the restock text and draft purchase order. That is typically a small build, not a software replacement.
+
+**The failure points to plan for:**
+
+- **Techs skip the logging step.** Make it required to close a job, and show each tech their own accuracy. Techs who log parts consistently are the ones who stop doing return trips.
+- **Bad starting data.** Do a physical count of every truck once, at launch. Everything after that is automated, but the first count must be right.
+- **Over-engineering.** Start with your top 30 to 50 parts by usage. Those parts typically cause most of your second trips. Add the long tail later.
+- **No owner.** Assign one person, usually your warehouse lead or office manager, to review the Monday report. Automation without an owner drifts.
+
+## What to Track
+
+Measure these five numbers from the first month so you can see the return:
+
+1. **First-time fix rate.** Completed jobs that did not need a return visit, divided by total jobs. Track it by tech and by truck. Your starting point is probably in the low 70s. Aim for the mid 80s.
+2. **Parts-related return trips per month.** Count every second visit caused by a missing part. This is the number that converts directly to dollars at $200 to $300 each.
+3. **Stockouts per truck per week.** The number of times a tech needed a part that was not on the truck. This should fall quickly in the first 60 days.
+4. **Dead stock value.** Dollars tied up in parts that have not moved in 90 days. A good system shrinks this while stockouts also fall.
+5. **Parts logged per job.** The percentage of completed jobs with parts recorded. Below 90%, your data is unreliable. Above 95%, your par levels will be accurate.
+
+**What success looks like:** A shop running 6 trucks cuts parts-related return trips from 6 per week to 2. That is 4 trips saved weekly at $250, or **$52,000 a year** (estimated), plus the revenue from the jobs those freed slots now hold. Against a build and tooling cost that typically lands in the low thousands, payback arrives inside the first quarter.
+
+## Stop Paying for the Same Job Twice
+
+Every return trip is a job you already did the work to win, paid a tech to start, and then paid again to finish. Your trucks are your most expensive inventory, and right now most of them are guessing.
+
+SMB Automation builds truck stock systems for HVAC, plumbing, electrical, and appliance repair businesses: par levels set from your actual usage data, required parts logging at job close, automatic restock texts, draft purchase orders, and the Monday exception report. We connect it to the field service platform you already use, so your techs change one habit and the rest runs on its own.
+
+If your trucks make more than one parts run a week, [book a free consult](/#contact) and we will map your current return-trip cost and show you exactly what a stocked, automated fleet saves.
